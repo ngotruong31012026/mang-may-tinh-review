@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Lý thuyết Mạng máy tính — Kurose &amp; Ross (39 bài)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --sidebar: #0f172a;
+      --border: #334155;
+      --card-border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a8a;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #14b8a6;
+      --chart-3: #f59e0b;
+      --chart-4: #a78bfa;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .card-inner { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-flipped .card-inner { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Kurose &amp; Ross · Ấn bản 8</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">6 Chương · 39 Bài giảng</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight">Ôn tập Lý thuyết Mạng máy tính</h1>
+        <p class="text-sm text-[var(--muted-foreground)]">Hệ thống hóa kiến thức, Flashcards ghi nhớ, Trắc nghiệm tự chấm và Mô phỏng trực quan.</p>
+      </div>
+
+      <div class="flex items-center gap-3 flex-wrap shrink-0">
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer" title="Đổi giao diện Sáng / Tối">
+          Giao diện: Sáng
+        </button>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3.5 py-2 text-center">
+          <div class="text-xs text-[var(--muted-foreground)]">Tiến độ ôn bài</div>
+          <div id="hdr-lesson-progress" class="text-base font-bold font-mono tabular-nums">0 / 39</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3.5 py-2 text-center">
+          <div class="text-xs text-[var(--muted-foreground)]">Flashcards thuộc</div>
+          <div id="hdr-flash-progress" class="text-base font-bold font-mono tabular-nums">0 / 30</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2" aria-label="Chế độ ôn tập">
+      <button data-tab="theory" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer">
+        1. Lý thuyết 39 bài
+      </button>
+      <button data-tab="flashcards" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer">
+        2. Flashcards
+      </button>
+      <button data-tab="quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer">
+        3. Trắc nghiệm
+      </button>
+      <button data-tab="labs" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer">
+        4. Mô phỏng &amp; Tính toán
+      </button>
+    </nav>
+
+    <!-- TAB 1: THEORY -->
+    <section id="panel-theory" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+        <div class="flex flex-wrap gap-2" id="theory-chapter-filters"></div>
+        <div class="flex items-center gap-2">
+          <input id="theory-search" type="search" placeholder="Tìm giao thức, thuật ngữ (VD: TCP, OSPF, NAT, CRC)..."
+            class="w-full md:w-72 px-3 py-2 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <button id="reset-progress-btn" type="button"
+            class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">
+            Đặt lại tiến độ
+          </button>
+        </div>
+      </div>
+
+      <div id="theory-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="panel-flashcards" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="flash-chapter" class="text-sm font-medium text-[var(--muted-foreground)]">Lọc chương:</label>
+          <select id="flash-chapter" class="px-3 py-1.5 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="all">Tất cả (6 chương)</option>
+            <option value="1">Chương 1: Giới thiệu</option>
+            <option value="2">Chương 2: Tầng Ứng dụng</option>
+            <option value="3">Chương 3: Tầng Giao vận</option>
+            <option value="4">Chương 4: Tầng Mạng (Data Plane)</option>
+            <option value="5">Chương 5: Tầng Mạng (Control Plane)</option>
+            <option value="6">Chương 6: Tầng Liên kết &amp; LAN</option>
+          </select>
+          <button id="flash-shuffle" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+            Xáo trộn thẻ
+          </button>
+        </div>
+        <div class="text-sm font-mono tabular-nums text-[var(--muted-foreground)]" id="flash-counter">Thẻ 1 / 30</div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div id="flashcard-box" class="perspective-1000 cursor-pointer select-none" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+          <div class="card-inner relative w-full min-h-[280px] transform-style-3d">
+            <!-- Front -->
+            <div class="backface-hidden absolute inset-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span id="flash-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Chương 1</span>
+                <span id="flash-mastered-tag" class="text-xs font-medium text-[var(--muted-foreground)]">Nhấn để lật thẻ (Space)</span>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <h2 id="flash-front" class="text-lg md:text-xl font-bold leading-snug"></h2>
+              </div>
+              <div class="text-center text-xs text-[var(--muted-foreground)]">Mặt trước — Câu hỏi / Thuật ngữ</div>
+            </div>
+            <!-- Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[var(--content)] border-2 border-[var(--primary)] rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Đáp án / Giải thích</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Nhấn để quay lại</span>
+              </div>
+              <div class="my-auto py-3">
+                <p id="flash-back" class="text-sm md:text-base leading-relaxed"></p>
+              </div>
+              <div class="text-center text-xs text-[var(--muted-foreground)]">Mặt sau — Kiến thức trọng tâm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="flash-prev" type="button" class="px-4 py-2 text-sm font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">← Trước</button>
+            <button id="flash-next" type="button" class="px-4 py-2 text-sm font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">Sau →</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="flash-mark-unlearned" type="button" class="px-3.5 py-2 text-sm font-medium rounded-lg border border-[var(--warning)] text-[var(--warning)] bg-[var(--card)] cursor-pointer">Cần ôn lại</button>
+            <button id="flash-mark-learned" type="button" class="px-3.5 py-2 text-sm font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Đã thuộc thẻ này</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="panel-quiz" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="quiz-chapter" class="text-sm font-medium text-[var(--muted-foreground)]">Chủ đề:</label>
+          <select id="quiz-chapter" class="px-3 py-1.5 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="all">Tổng hợp toàn khóa (24 câu)</option>
+            <option value="1">Chương 1: Giới thiệu &amp; Hiệu năng</option>
+            <option value="2">Chương 2: Tầng Ứng dụng</option>
+            <option value="3">Chương 3: Tầng Giao vận</option>
+            <option value="4">Chương 4: Tầng Mạng (Data Plane)</option>
+            <option value="5">Chương 5: Tầng Mạng (Control Plane)</option>
+            <option value="6">Chương 6: Tầng Liên kết &amp; LAN</option>
+          </select>
+          <button id="quiz-restart" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+            Làm lại đề này
+          </button>
+        </div>
+        <div class="flex items-center gap-4 text-sm font-mono tabular-nums">
+          <span id="quiz-score" class="font-bold">Điểm: 0 / 0</span>
+          <span id="quiz-progress" class="text-[var(--muted-foreground)]">Câu 1 / 24</span>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="max-w-3xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-5"></div>
+    </section>
+
+    <!-- TAB 4: INTERACTIVE LABS -->
+    <section id="panel-labs" class="hidden space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button data-lab="delay" class="lab-btn px-3.5 py-2 rounded-lg text-sm font-semibold border cursor-pointer">Lab 1: Độ trễ Nút mạng</button>
+        <button data-lab="subnet" class="lab-btn px-3.5 py-2 rounded-lg text-sm font-semibold border cursor-pointer">Lab 2: Chia Subnet CIDR</button>
+        <button data-lab="packet" class="lab-btn px-3.5 py-2 rounded-lg text-sm font-semibold border cursor-pointer">Lab 3: Đóng gói Gói tin (Bài 39)</button>
+        <button data-lab="tcp" class="lab-btn px-3.5 py-2 rounded-lg text-sm font-semibold border cursor-pointer">Lab 4: Kiểm soát tắc nghẽn TCP</button>
+      </div>
+
+      <!-- Lab 1: Nodal Delay -->
+      <div id="lab-delay" class="lab-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">Tính Độ trễ Nút mạng (d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub>)</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Điều chỉnh tham số để thấy sự khác biệt giữa <strong>Độ trễ truyền (L/R)</strong> và <strong>Độ trễ lan truyền (d/s)</strong>.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <label class="block space-y-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">Kích thước gói L (Bytes): <strong id="val-L" class="text-[var(--foreground)] font-mono">1500</strong></span>
+            <input id="inp-L" type="range" min="64" max="9000" step="64" value="1500" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">Tốc độ đường truyền R (Mbps): <strong id="val-R" class="text-[var(--foreground)] font-mono">10</strong></span>
+            <input id="inp-R" type="range" min="1" max="1000" step="1" value="10" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">Khoảng cách d (km): <strong id="val-d" class="text-[var(--foreground)] font-mono">1000</strong></span>
+            <input id="inp-d" type="range" min="1" max="10000" step="10" value="1000" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">Tốc độ lan truyền s (×10⁸ m/s): <strong id="val-s" class="text-[var(--foreground)] font-mono">2.0</strong></span>
+            <input id="inp-s" type="range" min="1.5" max="3.0" step="0.1" value="2.0" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">Xử lý d_proc (ms): <strong id="val-proc" class="text-[var(--foreground)] font-mono">0.5</strong></span>
+            <input id="inp-proc" type="range" min="0" max="10" step="0.1" value="0.5" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">Hàng đợi d_queue (ms): <strong id="val-queue" class="text-[var(--foreground)] font-mono">2.0</strong></span>
+            <input id="inp-queue" type="range" min="0" max="50" step="0.5" value="2.0" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">d_trans = L / R</div>
+            <div id="out-trans" class="text-base font-bold font-mono tabular-nums mt-1">1.200 ms</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">d_prop = d / s</div>
+            <div id="out-prop" class="text-base font-bold font-mono tabular-nums mt-1">5.000 ms</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">d_proc</div>
+            <div id="out-proc" class="text-base font-bold font-mono tabular-nums mt-1">0.500 ms</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">d_queue</div>
+            <div id="out-queue" class="text-base font-bold font-mono tabular-nums mt-1">2.000 ms</div>
+          </div>
+          <div class="bg-[var(--content)] border-2 border-[var(--primary)] rounded-lg p-3 col-span-2 md:col-span-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Tổng d_nodal</div>
+            <div id="out-total" class="text-base font-bold font-mono tabular-nums mt-1">8.700 ms</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Tỷ lệ đóng góp từng thành phần độ trễ</div>
+          <div id="delay-bar" class="w-full h-6 rounded-lg overflow-hidden flex border border-[var(--border)]"></div>
+          <div class="flex flex-wrap gap-4 text-xs text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--chart-1)"></span> d_trans (Truyền)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--chart-2)"></span> d_prop (Lan truyền)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--chart-3)"></span> d_proc (Xử lý)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--chart-4)"></span> d_queue (Hàng đợi)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: CIDR Subnet Calculator -->
+      <div id="lab-subnet" class="lab-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">Máy tính Chia mạng con IPv4 &amp; CIDR (Chương 4)</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Nhập một địa chỉ IPv4 kèm prefix `/x` để tính ngay Network ID, Broadcast, Subnet Mask và dải Host khả dụng.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="cidr-input" type="text" value="192.168.10.45/26" placeholder="VD: 192.168.10.45/26"
+            class="px-3.5 py-2 text-sm font-mono rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] w-56" />
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="cidr-preset px-2.5 py-1.5 text-xs font-mono rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-cidr="192.168.10.45/26">192.168.10.45/26</button>
+            <button type="button" class="cidr-preset px-2.5 py-1.5 text-xs font-mono rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-cidr="10.20.30.100/22">10.20.30.100/22</button>
+            <button type="button" class="cidr-preset px-2.5 py-1.5 text-xs font-mono rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-cidr="172.16.5.12/29">172.16.5.12/29</button>
+          </div>
+        </div>
+        <div id="cidr-error" class="hidden text-sm text-[var(--error)] font-medium"></div>
+        <div id="cidr-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Lab 3: Packet Encapsulation (Lesson 39) -->
+      <div id="lab-packet" class="lab-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">Cấu trúc Gói tin &amp; Đóng gói qua 5 tầng (Bài 39)</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Nhấn vào từng lớp vỏ bọc của gói tin để xem các trường header quan trọng ở tầng tương ứng.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <div class="space-y-2" id="packet-layers"></div>
+          <div id="packet-detail" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Lab 4: TCP Congestion Control Simulator -->
+      <div id="lab-tcp" class="lab-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Mô phỏng Kiểm soát Tắc nghẽn TCP (TCP Reno — Bài 20)</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Theo dõi <code>cwnd</code> thay đổi qua Slow Start (tăng mũ), Congestion Avoidance (tăng tuyến tính), 3 Dup ACKs và Timeout.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="tcp-step" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">+1 RTT (ACK bình thường)</button>
+            <button id="tcp-dup" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--warning)] text-[var(--warning)] bg-[var(--content)] cursor-pointer">3 Duplicate ACKs</button>
+            <button id="tcp-timeout" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--error)] text-[var(--error)] bg-[var(--content)] cursor-pointer">Timeout (Mất gói)</button>
+            <button id="tcp-reset" type="button" class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Thời điểm (RTT)</div>
+            <div id="tcp-rtt" class="text-base font-bold font-mono">0</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">cwnd (MSS)</div>
+            <div id="tcp-cwnd" class="text-base font-bold font-mono">1</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">ssthresh (MSS)</div>
+            <div id="tcp-ssthresh" class="text-base font-bold font-mono">16</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Trạng thái</div>
+            <div id="tcp-phase" class="text-sm font-bold mt-0.5">Slow Start</div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+          <svg id="tcp-svg" viewBox="0 0 700 260" class="w-full h-60"></svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ===================== DATA: 39 LESSONS =====================
+    const CHAPTER_NAMES = {
+      1: "Chương 1: Giới thiệu",
+      2: "Chương 2: Tầng Ứng dụng",
+      3: "Chương 3: Tầng Giao vận",
+      4: "Chương 4: Tầng Mạng (Data Plane)",
+      5: "Chương 5: Tầng Mạng (Control Plane)",
+      6: "Chương 6: Tầng Liên kết & LAN"
+    };
+
+    const LESSONS = [
+      { id: 1, ch: 1, title: "Bài 01: Internet và các giao thức", tags: ["Hosts", "Packet Switch", "Protocol"], summary: "Hai góc nhìn về Internet (hạ tầng phần cứng gồm hosts/links/routers & hạ tầng dịch vụ ứng dụng). Giao thức quy định định dạng, thứ tự thông điệp và hành động xử lý." },
+      { id: 2, ch: 1, title: "Bài 02: Phần rìa mạng (Network Edge)", tags: ["Access Networks", "DSL/FTTH", "Wi-Fi"], summary: "End systems (client/server), các mạng truy cập (DSL, Cable/HFC, FTTH, Ethernet, Wi-Fi, 4G/5G) và môi trường truyền dẫn hữu tuyến/vô tuyến." },
+      { id: 3, ch: 1, title: "Bài 03: Phần lõi mạng (Network Core)", tags: ["Packet Switching", "Circuit Switching", "ISP"], summary: "So sánh chuyển mạch gói (store-and-forward, chia sẻ thống kê) với chuyển mạch kênh (FDM/TDM). Cấu trúc phân cấp các ISP (Tier-1, Regional, Access, IXP)." },
+      { id: 4, ch: 1, title: "Bài 04: Hiệu năng hệ thống mạng", tags: ["Delay", "Loss", "Throughput"], summary: "4 thành phần trễ nút (xử lý, hàng đợi, truyền L/R, lan truyền d/s), hiện tượng mất gói do tràn bộ đệm, thông lượng giới hạn bởi bottleneck link và công thức Little." },
+      { id: 5, ch: 1, title: "Bài 05: An ninh mạng (Cybersecurity)", tags: ["Malware", "DoS/DDoS", "Sniffing", "Spoofing"], summary: "Các hình thức tấn công mạng phổ biến: mã độc, tấn công từ chối dịch vụ (DoS/DDoS), nghe lén gói tin trên đường truyền và giả mạo địa chỉ IP." },
+      { id: 6, ch: 1, title: "Bài 06: Phân tầng giao thức", tags: ["5-Layer Stack", "OSI", "Encapsulation"], summary: "Mô hình Internet 5 tầng (Application, Transport, Network, Link, Physical), so sánh với OSI 7 tầng và nguyên lý đóng gói/giải đóng gói dữ liệu." },
+      { id: 7, ch: 1, title: "Bài 07: Lịch sử mạng máy tính", tags: ["ARPANET", "TCP/IP", "Web"], summary: "Quá trình phát triển từ mạng chuyển mạch gói ARPANET (1960s-1970s), chuẩn hóa TCP/IP đến sự bùng nổ của Web và Internet hiện đại." },
+
+      { id: 8, ch: 2, title: "Bài 08: Nguyên lý ứng dụng mạng", tags: ["Client-Server", "P2P", "Socket"], summary: "Kiến trúc Client–Server vs. P2P; giao tiếp giữa hai tiến trình qua Socket (IP + Port); các yêu cầu về độ tin cậy, thông lượng, độ trễ và bảo mật." },
+      { id: 9, ch: 2, title: "Bài 09: Ứng dụng Web và HTTP", tags: ["HTTP/1.1", "HTTP/2", "HTTP/3", "Cookies"], summary: "HTTP chạy trên TCP (phi trạng thái), Non-persistent vs. Persistent, cấu trúc Request/Response, Cookies, Web Cache/Proxy, và tiến hóa lên HTTP/2, HTTP/3 (QUIC)." },
+      { id: 10, ch: 2, title: "Bài 10: Email (SMTP, IMAP) & DNS", tags: ["SMTP", "IMAP", "DNS"], summary: "Email gồm User Agent, Mail Server, SMTP (push, TCP 25) và IMAP (pull). DNS phân giải tên miền qua hệ thống phân cấp: Root → TLD → Authoritative + Caching." },
+      { id: 11, ch: 2, title: "Bài 11: Ứng dụng ngang hàng (P2P)", tags: ["BitTorrent", "Chunks", "Tit-for-tat"], summary: "Tính tự mở rộng (self-scalability) của P2P; giao thức BitTorrent chia file thành chunks, dùng Tracker và cơ chế khuyến khích hợp tác tit-for-tat." },
+      { id: 12, ch: 2, title: "Bài 12: Video Streaming & CDNs", tags: ["DASH", "CDN", "Enter Deep"], summary: "Streaming thích nghi tốc độ bit động (DASH) qua HTTP; mạng phân phối nội dung CDN đặt server gần người dùng (Enter Deep / Bring Home) và định tuyến qua DNS." },
+      { id: 13, ch: 2, title: "Bài 13: Lập trình Socket", tags: ["UDP Socket", "TCP Socket"], summary: "Cách viết ứng dụng mạng Client–Server dùng UDP socket (gửi/nhận datagram độc lập) và TCP socket (listen/accept tạo kênh dòng byte tin cậy)." },
+
+      { id: 14, ch: 3, title: "Bài 14: Dịch vụ tầng giao vận", tags: ["Process-to-Process", "TCP", "UDP"], summary: "Truyền thông logic giữa các tiến trình trên các host khác nhau; cung cấp dịch vụ không kết nối (UDP) hoặc hướng kết nối, tin cậy (TCP)." },
+      { id: 15, ch: 3, title: "Bài 15: Dồn kênh và phân kênh", tags: ["Multiplexing", "Demultiplexing", "Port"], summary: "UDP phân kênh bằng bộ 2 (Dest IP, Dest Port); TCP phân kênh bằng bộ 4 (Src IP, Src Port, Dest IP, Dest Port) để tách riêng từng kết nối." },
+      { id: 16, ch: 3, title: "Bài 16: Giao thức UDP", tags: ["UDP", "Checksum", "8-byte Header"], summary: "Giao thức tối giản, không bắt tay, độ trễ thấp, header 8 bytes (Source Port, Dest Port, Length, Checksum). Phù hợp DNS, streaming, game thời gian thực." },
+      { id: 17, ch: 3, title: "Bài 17: Nguyên lý truyền tin cậy (rdt)", tags: ["rdt 1.0-3.0", "GBN", "Selective Repeat"], summary: "Xây dựng rdt từ kênh hoàn hảo đến kênh có lỗi bit & mất gói (Checksum, ACK/NAK, Seq#, Timer). Tăng hiệu suất bằng Pipelining: Go-Back-N và Selective Repeat." },
+      { id: 18, ch: 3, title: "Bài 18: Giao thức TCP", tags: ["3-way Handshake", "RTT", "Flow Control"], summary: "Bắt tay 3 bước, đánh số theo byte, ACK tích lũy, ước lượng EstimatedRTT/DevRTT/TimeoutInterval, Fast Retransmit (3 Dup ACKs) và kiểm soát luồng bằng rwnd." },
+      { id: 19, ch: 3, title: "Bài 19: Nguyên lý kiểm soát tắc nghẽn", tags: ["Congestion", "End-to-End", "ECN"], summary: "Nguyên nhân và chi phí của tắc nghẽn mạng (rớt gói, tăng trễ, truyền lại). Phân biệt hướng End-to-End (TCP tự suy đoán) và Network-assisted (ECN)." },
+      { id: 20, ch: 3, title: "Bài 20: TCP kiểm soát tắc nghẽn", tags: ["AIMD", "Slow Start", "cwnd"], summary: "Cơ chế cửa sổ tắc nghẽn cwnd: Slow Start (tăng mũ), Congestion Avoidance (tăng tuyến tính +1 MSS/RTT), giảm nửa khi gặp 3 Dup ACKs và về 1 MSS khi Timeout." },
+
+      { id: 21, ch: 4, title: "Bài 21: Mô hình dịch vụ tầng mạng", tags: ["Forwarding", "Routing", "Best-Effort"], summary: "Phân biệt Forwarding (Data Plane tại router) và Routing (Control Plane toàn mạng). IP cung cấp dịch vụ Best-Effort không đảm bảo băng thông hay mất gói." },
+      { id: 22, ch: 4, title: "Bài 22: Bên trong Router", tags: ["Input Port", "Switching Fabric", "WFQ"], summary: "Cấu tạo 4 phần: Input Port (Longest Prefix Matching), Switching Fabric (Memory/Bus/Crossbar), Output Port (Buffer, FIFO/Priority/WFQ, RED) và Routing Processor." },
+      { id: 23, ch: 4, title: "Bài 23: Giao thức Internet (IP)", tags: ["IPv4", "CIDR", "DHCP", "NAT", "IPv6"], summary: "Định dạng gói IPv4 (TTL, Checksum, phân mảnh), đánh địa chỉ CIDR/Subnet, cấp phát động DHCP, dịch địa chỉ NAT, và IPv6 (128-bit, header 40B cố định, Tunneling)." },
+      { id: 24, ch: 4, title: "Bài 24: Chuyển tiếp tổng quát (SDN)", tags: ["Match-plus-Action", "OpenFlow"], summary: "Chuyển từ định tuyến theo IP đích sang bảng luồng Match-plus-Action của OpenFlow: khớp nhiều trường header (L2/L3/L4) để forward, drop hoặc sửa gói." },
+      { id: 25, ch: 4, title: "Bài 25: Các thiết bị trung gian (Middleboxes)", tags: ["Firewall", "Load Balancer", "DPI"], summary: "Các thiết bị mạng thực hiện chức năng ngoài chuyển tiếp chuẩn như Firewall, Load Balancer, NAT và Deep Packet Inspection." },
+
+      { id: 26, ch: 5, title: "Bài 26: Giới thiệu mặt phẳng điều khiển", tags: ["Per-Router", "SDN Controller"], summary: "Hai mô hình điều khiển: phân tán trên từng router (Per-router control) so với tập trung logic bằng phần mềm (Logically centralized SDN)." },
+      { id: 27, ch: 5, title: "Bài 27: Các thuật toán định tuyến", tags: ["Link-State", "Dijkstra", "Bellman-Ford"], summary: "Link-State (Dijkstra: biết toàn đồ thị) và Distance-Vector (Bellman-Ford: chỉ trao đổi với hàng xóm, xử lý Count-to-Infinity bằng Poisoned Reverse)." },
+      { id: 28, ch: 5, title: "Bài 28: Định tuyến nội vùng (Intra-AS)", tags: ["RIP", "OSPF", "Areas"], summary: "Định tuyến trong một hệ tự trị (AS): RIP (Distance-Vector, tối đa 15 hop) và OSPF (Link-State, phân cấp Area/Backbone, hỗ trợ cân bằng tải và bảo mật)." },
+      { id: 29, ch: 5, title: "Bài 29: Định tuyến liên ISP (BGP)", tags: ["BGP", "AS-PATH", "NEXT-HOP", "Policy"], summary: "Giao thức Path-Vector kết nối các AS qua eBGP và iBGP; chọn tuyến dựa trên thuộc tính AS-PATH, NEXT-HOP và chính sách thương mại của ISP." },
+      { id: 30, ch: 5, title: "Bài 30: Tiếp cận theo hướng phần mềm (SDN)", tags: ["SDN", "OpenFlow", "North/Southbound"], summary: "Kiến trúc SDN Controller 3 lớp tách biệt Control Plane khỏi phần cứng chuyển mạch, giao tiếp thiết bị qua Southbound (OpenFlow) và ứng dụng qua Northbound API." },
+      { id: 31, ch: 5, title: "Bài 31: Quản lý & cấu hình mạng", tags: ["ICMP", "SNMP", "NETCONF", "YANG"], summary: "ICMP (ping, traceroute, báo lỗi TTL/Unreachable); quản trị truyền thống SNMP/MIB và hướng tự động hóa hiện đại bằng mô hình dữ liệu YANG + giao thức NETCONF." },
+
+      { id: 32, ch: 6, title: "Bài 32: Giới thiệu tầng liên kết dữ liệu", tags: ["Frame", "NIC", "Link Services"], summary: "Truyền frame giữa hai nút liền kề qua 1 liên kết; thực thi trên card mạng NIC; cung cấp đóng khung, truy cập liên kết và kiểm soát lỗi." },
+      { id: 33, ch: 6, title: "Bài 33: Phát hiện và sửa lỗi", tags: ["Parity", "Checksum", "CRC"], summary: "Bit chẵn lẻ (1D/2D), Checksum, và mã kiểm tra dư vòng CRC dùng phép chia đa thức nhị phân rất hiệu quả để phát hiện lỗi cụm trên Ethernet/Wi-Fi." },
+      { id: 34, ch: 6, title: "Bài 34: Giao thức đa truy cập", tags: ["TDMA/FDMA", "Aloha", "CSMA/CD"], summary: "Tránh xung đột trên kênh quảng bá: phân chia kênh (TDMA, FDMA, CDMA), truy cập ngẫu nhiên (Slotted ALOHA 37%, CSMA/CD) và lần lượt (Polling, Token)." },
+      { id: 35, ch: 6, title: "Bài 35: Mạng cục bộ LAN", tags: ["MAC", "ARP", "Ethernet", "Switch", "VLAN"], summary: "Địa chỉ MAC 48-bit; ARP ánh xạ IP→MAC trong LAN; Ethernet full-duplex qua Switch tự học (self-learning); phân tách miền quảng bá bằng VLAN (802.1Q)." },
+      { id: 36, ch: 6, title: "Bài 36: Ảo hóa tầng liên kết (MPLS)", tags: ["MPLS", "Label Switching"], summary: "Chuyển tiếp gói tin nhanh trong mạng lõi dựa trên nhãn MPLS cố định (tầng 2.5) thay vì tra cứu địa chỉ IP đầy đủ ở mỗi router." },
+      { id: 37, ch: 6, title: "Bài 37: Mạng trung tâm dữ liệu", tags: ["ToR Switch", "Tier-1/2", "Load Balancer"], summary: "Kiến trúc phân cấp nhiều đường dự phòng (ToR switches, Tier-1/Tier-2 switches, Load Balancers) tối ưu lưu lượng east-west trong Data Center." },
+      { id: 38, ch: 6, title: "Bài 38: Một yêu cầu web diễn ra thế nào?", tags: ["DHCP", "ARP", "DNS", "TCP", "HTTP"], summary: "Hành trình từ đầu đến cuối khi mở web: DHCP lấy IP → ARP lấy MAC gateway → DNS phân giải tên miền (qua OSPF/BGP) → TCP 3-way handshake → HTTP GET." },
+      { id: 39, ch: 6, title: "Bài 39: Giải thích cấu trúc các gói tin", tags: ["Encapsulation", "Headers", "Wireshark"], summary: "Tổng hợp cấu trúc phân lớp của gói tin thực tế: Ethernet Frame bọc IP Datagram, bọc TCP/UDP Segment, bọc Application Message." }
+    ];
+
+    // ===================== DATA: 30 FLASHCARDS =====================
+    const FLASHCARDS = [
+      { ch: 1, q: "Công thức tổng độ trễ tại một nút mạng (Nodal Delay)?", a: "d_nodal = d_proc + d_queue + d_trans + d_prop. Trong đó d_trans = L/R (thời gian đẩy L bit lên đường truyền tốc độ R) và d_prop = d/s (thời gian tín hiệu truyền qua khoảng cách d)." },
+      { ch: 1, q: "Sự khác biệt cốt lõi giữa Packet Switching và Circuit Switching?", a: "Circuit Switching cấp phát tài nguyên/băng thông cố định suốt kết nối (FDM/TDM). Packet Switching chia gói tin và chia sẻ băng thông theo nhu cầu (statistical multiplexing), dùng store-and-forward tại router." },
+      { ch: 1, q: "Thông lượng (Throughput) đầu-cuối bị giới hạn bởi yếu tố nào?", a: "Bị giới hạn bởi liên kết có tốc độ truyền nhỏ nhất trên toàn bộ đường đi, gọi là Bottleneck Link: Throughput = min(R1, R2, ..., Rn)." },
+      { ch: 1, q: "5 tầng của mô hình giao thức Internet (từ trên xuống)?", a: "Application (Message) → Transport (Segment) → Network (Datagram) → Link (Frame) → Physical (Bits)." },
+      { ch: 1, q: "Công thức Little (Little's Formula) phát biểu điều gì?", a: "N = a × d. Số gói tin trung bình trong hệ thống hàng đợi (N) bằng tốc độ đến trung bình (a) nhân với độ trễ trung bình mỗi gói trải qua (d)." },
+
+      { ch: 2, q: "HTTP là giao thức có trạng thái hay phi trạng thái? Giải pháp lưu phiên người dùng?", a: "HTTP là giao thức phi trạng thái (stateless) — server không tự nhớ yêu cầu trước đó của client. Dùng Cookies (header Set-Cookie / Cookie) để duy trì trạng thái phiên làm việc." },
+      { ch: 2, q: "So sánh SMTP và IMAP trong hệ thống Email?", a: "SMTP (TCP port 25) là giao thức đẩy (push) dùng gửi thư từ client lên server và giữa các mail server. IMAP là giao thức kéo (pull) cho phép đọc, quản lý và đồng bộ thư trên server." },
+      { ch: 2, q: "Thứ tự phân cấp các máy chủ DNS?", a: "Local DNS Resolver → Root DNS Servers → Top-Level Domain (TLD) Servers (.com, .vn...) → Authoritative DNS Servers (lưu bản ghi tên miền cụ thể)." },
+      { ch: 2, q: "HTTP/3 khác gì so với HTTP/1.1 và HTTP/2?", a: "HTTP/1.1 và HTTP/2 chạy trên TCP (vẫn bị Head-of-Line blocking ở tầng giao vận khi mất gói TCP). HTTP/3 chạy trên giao thức QUIC (trên UDP) giúp bắt tay nhanh và tách luồng độc lập." },
+      { ch: 2, q: "Cơ chế DASH trong Video Streaming hoạt động ra sao?", a: "Dynamic Adaptive Streaming over HTTP chia video thành nhiều đoạn ngắn với nhiều mức chất lượng (bitrate); client tự theo dõi băng thông để chọn tải đoạn có bitrate phù hợp." },
+
+      { ch: 3, q: "UDP và TCP phân kênh (Demultiplexing) dựa trên những thông tin nào?", a: "UDP dùng bộ 2: (Destination IP, Destination Port). TCP dùng bộ 4: (Source IP, Source Port, Destination IP, Destination Port)." },
+      { ch: 3, q: "Điểm khác nhau giữa Go-Back-N (GBN) và Selective Repeat (SR)?", a: "GBN dùng ACK tích lũy; khi mất 1 gói phải gửi lại từ gói mất trở đi. SR đệm các gói đến sai thứ tự và ACK riêng từng gói, chỉ gửi lại đúng gói bị mất." },
+      { ch: 3, q: "Công thức tính TimeoutInterval của TCP?", a: "TimeoutInterval = EstimatedRTT + 4 × DevRTT. Trong đó EstimatedRTT là trung bình động hàm mũ (α=0.125) và DevRTT đo độ lệch chuẩn ước lượng (β=0.25)." },
+      { ch: 3, q: "TCP Fast Retransmit kích hoạt khi nào?", a: "Khi bên gửi nhận được 3 ACK trùng lặp (triple duplicate ACKs) cho cùng một số thứ tự, nó truyền lại ngay segment bị mất mà không cần chờ hết Timeout." },
+      { ch: 3, q: "Phân biệt Flow Control (rwnd) và Congestion Control (cwnd) trong TCP?", a: "Flow Control (rwnd) tránh làm tràn bộ đệm của máy nhận. Congestion Control (cwnd) tránh làm quá tải/tắc nghẽn mạng lõi giữa đường truyền. Lượng dữ liệu chưa ACK <= min(cwnd, rwnd)." },
+      { ch: 3, q: "TCP phản ứng khác nhau thế nào khi gặp 3 Dup ACKs so với Timeout?", a: "Khi gặp 3 Dup ACKs: ssthresh = cwnd/2, cwnd giảm một nửa (vào Fast Recovery). Khi gặp Timeout (nghiêm trọng hơn): ssthresh = cwnd/2, cwnd tụt về 1 MSS và quay lại Slow Start." },
+
+      { ch: 4, q: "Phân biệt Forwarding (Data Plane) và Routing (Control Plane)?", a: "Forwarding là hành động cục bộ tại 1 router chuyển gói từ cổng vào sang cổng ra theo bảng chuyển tiếp. Routing là thuật toán toàn cục tính ra đường đi tối ưu để lập bảng đó." },
+      { ch: 4, q: "Quy tắc tra bảng chuyển tiếp của Router IP là gì?", a: "Longest Prefix Matching (Khớp tiền tố dài nhất): nếu địa chỉ IP đích khớp nhiều dòng trong bảng chuyển tiếp, router chọn dòng có số bit mặt nạ mạng (prefix) dài nhất." },
+      { ch: 4, q: "NAT (Network Address Translation) hoạt động như thế nào?", a: "Router biên dịch nhiều cặp (Private IP, Private Port) trong mạng LAN thành 1 Public IP kèm các Public Port khác nhau thông qua NAT Translation Table." },
+      { ch: 4, q: "Những cải tiến chính trong Header của IPv6 so với IPv4?", a: "Địa chỉ 128-bit; Header cố định 40 bytes; loại bỏ Header Checksum và bỏ cơ chế phân mảnh tại router dọc đường để tăng tốc độ chuyển tiếp." },
+      { ch: 4, q: "Khái niệm Match-plus-Action trong OpenFlow / SDN là gì?", a: "Thay vì chỉ nhìn IP đích, thiết bị chuyển tiếp khớp đồng thời nhiều trường header (MAC, IP, Port...) trong Flow Table và thực hiện hành động (Forward, Drop, Modify)." },
+
+      { ch: 5, q: "So sánh thuật toán định tuyến Link-State (Dijkstra) và Distance-Vector (Bellman-Ford)?", a: "Link-State (Dijkstra): mọi nút biết toàn bộ topology mạng (thông tin toàn cục). Distance-Vector (Bellman-Ford): lặp phân tán, mỗi nút chỉ trao đổi vector chi phí với hàng xóm trực tiếp." },
+      { ch: 5, q: "Vấn đề Count-to-Infinity trong Distance-Vector và cách giảm thiểu?", a: "Khi chi phí liên kết tăng mạnh hoặc đứt, hai router có thể định tuyến vòng lặp qua nhau và tăng chi phí lên vô cực. Giảm thiểu một phần bằng kỹ thuật Poisoned Reverse." },
+      { ch: 5, q: "Phân biệt OSPF (Intra-AS) và BGP (Inter-AS)?", a: "OSPF định tuyến bên trong một AS dùng Link-State (tối ưu chi phí đường đi). BGP kết nối giữa các AS dùng Path-Vector (AS-PATH, NEXT-HOP), ưu tiên chính sách thương mại/quản trị." },
+      { ch: 5, q: "Vai trò của ICMP trong mạng?", a: "Internet Control Message Protocol giúp host và router báo lỗi/trạng thái tầng mạng (Destination Unreachable, Time Exceeded) và là nền tảng của lệnh ping, traceroute." },
+      { ch: 5, q: "NETCONF và YANG dùng để làm gì?", a: "Là bộ công cụ quản lý cấu hình mạng hiện đại: YANG mô hình hóa dữ liệu cấu hình (XML/JSON), còn NETCONF là giao thức (thường chạy trên SSH) để đẩy/đồng bộ cấu hình tới thiết bị." },
+
+      { ch: 6, q: "Tại sao CRC mạnh hơn Parity Bit và Checksum ở tầng Liên kết?", a: "CRC dùng phép chia đa thức nhị phân theo đa thức sinh G, có thể phát hiện hiệu quả cả lỗi đơn lẻ lẫn lỗi cụm (burst errors) nhiều bit liên tiếp." },
+      { ch: 6, q: "Cơ chế CSMA/CD trong Ethernet cổ điển hoạt động ra sao?", a: "Nghe đường truyền trước khi phát (Carrier Sense); nếu phát hiện xung đột khi đang phát (Collision Detection) thì dừng ngay, gửi jam signal và chờ thời gian ngẫu nhiên theo Binary Exponential Backoff." },
+      { ch: 6, q: "ARP dùng để làm gì và hoạt động ở phạm vi nào?", a: "Address Resolution Protocol phân giải địa chỉ IP sang địa chỉ MAC trong cùng một mạng con LAN (gửi ARP Request broadcast FF-FF-FF-FF-FF-FF, nhận ARP Reply unicast)." },
+      { ch: 6, q: "Switch tầng Liên kết học bảng chuyển tiếp bằng cách nào?", a: "Cơ chế Self-Learning: khi nhận frame ở cổng X, Switch ghi lại (Source MAC → cổng X) vào Switch Table. Nếu chưa biết Dest MAC thì flood ra các cổng khác; biết rồi thì forward đúng cổng." }
+    ];
+
+    // ===================== DATA: 24 QUIZ QUESTIONS =====================
+    const QUIZZES = [
+      // Ch 1
+      { ch: 1, q: "Một gói tin dài L = 12,000 bit được truyền qua liên kết tốc độ R = 12 Mbps, chiều dài vật lý d = 2,000 km với vận tốc lan truyền s = 2×10^8 m/s. Tính d_trans và d_prop?", opts: ["d_trans = 1 ms; d_prop = 10 ms", "d_trans = 10 ms; d_prop = 1 ms", "d_trans = 1 ms; d_prop = 1 ms", "d_trans = 0.1 ms; d_prop = 10 ms"], ans: 0, exp: "d_trans = L/R = 12,000 / (12 × 10^6) = 0.001 s = 1 ms. d_prop = d/s = (2×10^6 m) / (2×10^8 m/s) = 0.01 s = 10 ms." },
+      { ch: 1, q: "Nguyên nhân trực tiếp gây ra hiện tượng mất gói (Packet Loss) tại router là gì?", opts: ["Độ trễ lan truyền d/s quá lớn", "Bộ đệm (buffer/queue) ở cổng ra của router bị đầy", "Gói tin có TTL quá lớn", "Sử dụng cáp quang thay vì cáp đồng"], ans: 1, exp: "Khi tốc độ gói đến vượt quá năng lực đẩy ra và bộ đệm hàng đợi đã đầy, router buộc phải loại bỏ gói đến mới (drop packet)." },
+      { ch: 1, q: "Trong kiến trúc Internet phân cấp, nơi các ISP cùng cấp kết nối trực tiếp để trao đổi lưu lượng với nhau gọi là:", opts: ["Access Network", "IXP (Internet Exchange Point)", "DNS Resolver", "Proxy Cache"], ans: 1, exp: "IXP (Internet Exchange Point) là điểm trung chuyển nơi nhiều ISP kết nối ngang hàng (peering) để trao đổi lưu lượng trực tiếp." },
+      { ch: 1, q: "Theo thứ tự từ Tầng Ứng dụng xuống Tầng Liên kết, đơn vị dữ liệu giao thức (PDU) lần lượt là:", opts: ["Frame → Datagram → Segment → Message", "Message → Datagram → Segment → Frame", "Message → Segment → Datagram → Frame", "Segment → Message → Frame → Datagram"], ans: 2, exp: "Tầng Ứng dụng tạo Message → Tầng Giao vận bọc thành Segment → Tầng Mạng bọc thành Datagram → Tầng Liên kết bọc thành Frame." },
+
+      // Ch 2
+      { ch: 2, q: "Một trang web gồm 1 file HTML cơ bản và 5 ảnh nhỏ. Nếu dùng Non-persistent HTTP (không song song), cần ít nhất bao nhiêu RTT cho các kết nối TCP + HTTP (bỏ qua thời gian truyền file)?", opts: ["2 RTT", "6 RTT", "12 RTT", "7 RTT"], ans: 2, exp: "Mỗi đối tượng (1 HTML + 5 ảnh = 6 đối tượng) cần 1 RTT bắt tay TCP + 1 RTT yêu cầu/nhận HTTP = 2 RTT → tổng 6 × 2 = 12 RTT." },
+      { ch: 2, q: "Giao thức nào chịu trách nhiệm đẩy (push) email từ mail server gửi sang mail server nhận?", opts: ["IMAP", "POP3", "SMTP", "HTTP"], ans: 2, exp: "SMTP (cổng TCP 25) là giao thức đẩy thư giữa client-server gửi và giữa mail server với nhau; IMAP/POP3 dùng để người dùng kéo thư về." },
+      { ch: 2, q: "Trong mô hình P2P BitTorrent, cơ chế 'tit-for-tat' nhằm mục đích gì?", a: "", opts: ["Mã hóa gói tin chống nghe lén", "Khuyến khích các peer chia sẻ upload bằng cách ưu tiên gửi cho peer đang gửi lại tốc độ cao cho mình", "Chỉ định một máy chủ trung tâm lưu toàn bộ file", "Giảm số cổng TCP sử dụng"], ans: 1, exp: "Cơ chế tit-for-tat giúp chống hiện tượng 'free-riding' (chỉ tải về mà không chia sẻ lên) trong mạng BitTorrent." },
+      { ch: 2, q: "Vì sao HTTP/3 chuyển sang chạy trên nền tảng QUIC (trên UDP) thay vì TCP?", opts: ["Vì UDP đảm bảo không bao giờ mất gói", "Để giảm độ trễ thiết lập kết nối và tránh hiện tượng Head-of-Line blocking giữa các luồng trên cùng một kết nối TCP", "Vì các router chỉ hỗ trợ UDP", "Để bỏ qua việc sử dụng địa chỉ IP"], ans: 1, exp: "Trên HTTP/2 (TCP), mất 1 gói làm tắc mọi stream. QUIC trên UDP tách luồng độc lập và tích hợp TLS giúp bắt tay nhanh hơn." },
+
+      // Ch 3
+      { ch: 3, q: "Máy chủ Web chạy trên TCP cổng 80 nhận hai yêu cầu cùng lúc từ hai client có IP khác nhau. Làm sao tầng Giao vận tách được dữ liệu cho đúng socket?", opts: ["Chỉ dựa vào Destination Port = 80", "Dựa vào bộ 4 thông số (Source IP, Source Port, Dest IP, Dest Port)", "Dựa vào địa chỉ MAC nguồn", "Dựa vào trường TTL của IP"], ans: 1, exp: "TCP demultiplexing định danh mỗi socket kết nối bằng cả bộ 4 (Src IP, Src Port, Dest IP, Dest Port)." },
+      { ch: 3, q: "Trong giao thức Go-Back-N với kích thước cửa sổ N = 4, nếu gói số 2 bị mất trên đường truyền nhưng gói 3, 4 đến được bên nhận, bên nhận sẽ làm gì?", opts: ["Lưu đệm gói 3, 4 và gửi ACK riêng cho từng gói", "Loại bỏ gói 3, 4 và gửi lại ACK cho gói cuối cùng nhận đúng thứ tự (ACK 1)", "Gửi NAK cho gói 2 và tiếp tục nhận gói 5", "Đóng kết nối ngay lập tức"], ans: 1, exp: "Go-Back-N không đệm gói sai thứ tự tại bên nhận và chỉ dùng ACK tích lũy (ACK cho gói đúng thứ tự cuối cùng)." },
+      { ch: 3, q: "Trong TCP, nếu EstimatedRTT = 100 ms và DevRTT = 10 ms, giá trị TimeoutInterval được tính bằng công thức chuẩn là bao nhiêu?", opts: ["110 ms", "120 ms", "140 ms", "400 ms"], ans: 2, exp: "TimeoutInterval = EstimatedRTT + 4 × DevRTT = 100 + 4 × 10 = 140 ms." },
+      { ch: 3, q: "Giả sử TCP Reno đang ở giai đoạn Congestion Avoidance với cwnd = 16 MSS và nhận được 3 Duplicate ACKs. Ngay sau đó cwnd (bỏ qua cộng +3 MSS tạm thời) giảm về mức nào?", opts: ["1 MSS", "8 MSS", "15 MSS", "32 MSS"], ans: 1, exp: "Khi gặp 3 Duplicate ACKs (tắc nghẽn nhẹ hơn Timeout), TCP giảm nhân tính một nửa: ssthresh = cwnd/2 = 8 MSS và vào Fast Recovery." },
+
+      // Ch 4
+      { ch: 4, q: "Trong bảng chuyển tiếp của router có hai mục: 192.168.0.0/16 → Port 1 và 192.168.10.0/24 → Port 2. Gói tin có IP đích 192.168.10.5 sẽ đi ra cổng nào?", opts: ["Port 1", "Port 2", "Cả hai cổng", "Bị drop"], ans: 1, exp: "Theo quy tắc Longest Prefix Matching, tiền tố /24 dài hơn /16 nên router chọn Port 2." },
+      { ch: 4, q: "Trường TTL (Time-To-Live) trong header IPv4 có tác dụng chính là gì?", opts: ["Đo độ trễ mạng theo mili-giây", "Giới hạn số hop tối đa để tránh gói tin lặp vô hạn trong mạng", "Mã hóa dữ liệu tầng mạng", "Quy định kích thước cửa sổ TCP"], ans: 1, exp: "Mỗi router đi qua sẽ giảm TTL đi 1; khi TTL = 0, router hủy gói và gửi thông điệp ICMP Time Exceeded về nguồn." },
+      { ch: 4, q: "Tại sao IPv6 loại bỏ trường Header Checksum ở tầng Mạng?", opts: ["Vì IPv6 không bao giờ bị lỗi bit", "Để tăng tốc độ xử lý tại mỗi router (vì tầng Liên kết và tầng Giao vận đã kiểm tra lỗi rồi)", "Vì địa chỉ IPv6 ngắn hơn IPv4", "Để thay thế bằng ARP"], ans: 1, exp: "Việc kiểm tra và tính lại checksum ở mỗi hop làm chậm router; loại bỏ nó giúp router xử lý gói IPv6 nhanh hơn." },
+      { ch: 4, q: "Thiết bị nào sau đây được xếp vào nhóm Middlebox trong Chương 4?", opts: ["Cáp quang đơn mode", "Firewall hoặc Load Balancer / DPI", "Trình duyệt Web", "Bộ lặp tín hiệu vật lý (Repeater)"], ans: 1, exp: "Middleboxes là các thiết bị thực hiện chức năng ngoài định tuyến/chuyển tiếp chuẩn như Firewall, NAT, Load Balancer, Deep Packet Inspection." },
+
+      // Ch 5
+      { ch: 5, q: "Thuật toán định tuyến Link-State sử dụng thuật toán tìm đường đi ngắn nhất nổi tiếng nào?", opts: ["Bellman-Ford", "Dijkstra", "CRC-32", "BitTorrent Tit-for-Tat"], ans: 1, exp: "Link-State dùng thuật toán Dijkstra (cần biết toàn bộ bản đồ đồ thị mạng), trong khi Distance-Vector dựa trên phương trình Bellman-Ford." },
+      { ch: 5, q: "Giao thức định tuyến liên vùng (Inter-AS) chuẩn trên Internet hiện nay là gì?", opts: ["OSPF", "RIP", "BGP", "ARP"], ans: 2, exp: "BGP (Border Gateway Protocol) là giao thức định tuyến Path-Vector kết nối giữa các Hệ tự trị (AS/ISP) trên Internet." },
+      { ch: 5, q: "Công cụ 'traceroute' hoạt động dựa trên cơ chế kết hợp nào?", opts: ["ARP Request và ARP Reply", "Gửi gói thăm dò với TTL tăng dần (1, 2, 3...) và nhận thông điệp ICMP Time Exceeded trả về", "Bắt tay 3 bước TCP tới mọi router dọc đường", "Truy vấn DNS ngược"], ans: 1, exp: "Traceroute gửi các gói UDP/ICMP với TTL = 1, 2, 3...; mỗi router làm TTL về 0 sẽ trả về gói ICMP Time Exceeded giúp lộ diện đường đi." },
+      { ch: 5, q: "Trong quản trị mạng hiện đại, cặp công nghệ NETCONF và YANG có vai trò gì?", opts: ["YANG mô hình hóa dữ liệu cấu hình mạng; NETCONF là giao thức truyền tải/cài đặt cấu hình đó", "YANG là giao thức định tuyến; NETCONF là card mạng", "Thay thế hoàn toàn địa chỉ IP", "Nén video streaming"], ans: 0, exp: "YANG định nghĩa cấu trúc dữ liệu cấu hình/trạng thái (XML/JSON), còn NETCONF vận chuyển cấu hình an toàn (thường qua SSH) tới thiết bị." },
+
+      // Ch 6
+      { ch: 6, q: "Hiệu suất tối đa (maximum efficiency) của giao thức đa truy cập Slotted ALOHA là bao nhiêu?", opts: ["100%", "1/e ≈ 37%", "1/(2e) ≈ 18%", "50%"], ans: 1, exp: "Slotted ALOHA đạt hiệu suất cực đại 1/e ≈ 0.37 (37%), gấp đôi Pure ALOHA (1/(2e) ≈ 18%)." },
+      { ch: 6, q: "Gói tin ARP Request dùng để hỏi địa chỉ MAC của một IP trong mạng LAN được gửi ở chế độ nào?", opts: ["Unicast tới địa chỉ MAC 00:00:00:00:00:00", "Broadcast tới địa chỉ MAC FF:FF:FF:FF:FF:FF", "Gửi ra ngoài Internet tới Root DNS", "Chạy trên giao thức TCP"], ans: 1, exp: "Do chưa biết MAC đích, host phải gửi ARP Request broadcast (FF:FF:FF:FF:FF:FF) trên toàn LAN để nút sở hữu IP đó trả lời." },
+      { ch: 6, q: "Điểm khác biệt quan trọng giữa Switch (tầng 2) và Router (tầng 3) là gì?", opts: ["Switch dùng địa chỉ MAC và tự học (self-learning), trong suốt với các tầng trên; Router định tuyến dựa trên địa chỉ IP", "Switch không có bộ đệm gói tin", "Router không tách miền quảng bá (broadcast domain)", "Switch luôn chậm hơn Hub"], ans: 0, exp: "Switch chuyển tiếp frame theo MAC trong một subnet và tự học bảng MAC; Router chuyển tiếp datagram theo IP giữa các subnet và chặn broadcast." },
+      { ch: 6, q: "Trong bài tổng hợp 'Một yêu cầu web' (Bài 38), khi một laptop mới cắm vào mạng chưa có IP, giao thức đầu tiên nó chạy để xin cấu hình IP là gì?", opts: ["HTTP", "DNS", "DHCP", "BGP"], ans: 2, exp: "Client gửi DHCP Discover (bọc trong UDP → IP → Ethernet broadcast) để xin cấp IP, Subnet Mask, Default Gateway và DNS Server." }
+    ];
+
+    // ===================== STATE & PERSISTENCE =====================
+    const STORAGE_KEY = "cn_review_state_v1";
+    let state = {
+      activeTab: "theory",
+      theoryChapter: "all",
+      theorySearch: "",
+      doneLessons: [],
+      flashChapter: "all",
+      flashOrder: FLASHCARDS.map((_, i) => i),
+      flashPos: 0,
+      masteredCards: [],
+      quizChapter: "all",
+      quizIdx: 0,
+      quizScore: 0,
+      quizAnswered: 0,
+      quizSelected: null,
+      activeLab: "delay",
+      activePacketLayer: 0,
+      tcpHistory: [{ rtt: 0, cwnd: 1, ssthresh: 16, phase: "Slow Start" }]
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (Array.isArray(saved.doneLessons)) state.doneLessons = saved.doneLessons;
+      if (Array.isArray(saved.masteredCards)) state.masteredCards = saved.masteredCards;
+    } catch (_) {}
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          doneLessons: state.doneLessons,
+          masteredCards: state.masteredCards
+        }));
+      } catch (_) {}
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      document.getElementById("hdr-lesson-progress").textContent = `${state.doneLessons.length} / ${LESSONS.length}`;
+      document.getElementById("hdr-flash-progress").textContent = `${state.masteredCards.length} / ${FLASHCARDS.length}`;
+    }
+
+    // ===================== TABS =====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      });
+      ["theory", "flashcards", "quiz", "labs"].forEach(p => {
+        document.getElementById(`panel-${p}`).classList.toggle("hidden", p !== tabName);
+      });
+      if (tabName === "labs" && state.activeLab === "tcp") drawTcpChart();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ===================== TAB 1: THEORY =====================
+    function renderChapterFilters() {
+      const container = document.getElementById("theory-chapter-filters");
+      const items = [{ id: "all", label: "Tất cả (39)" }, ...Object.entries(CHAPTER_NAMES).map(([k, v]) => ({ id: k, label: v.split(":")[0] }))];
+      container.innerHTML = "";
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = String(state.theoryChapter) === String(item.id);
+        btn.textContent = item.label;
+        btn.className = active
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer";
+        btn.addEventListener("click", () => {
+          state.theoryChapter = item.id;
+          renderChapterFilters();
+          renderLessons();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLessons() {
+      const list = document.getElementById("theory-list");
+      const q = state.theorySearch.trim().toLowerCase();
+      const filtered = LESSONS.filter(l => {
+        const matchCh = state.theoryChapter === "all" || String(l.ch) === String(state.theoryChapter);
+        const matchQ = !q || l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q));
+        return matchCh && matchQ;
+      });
+
+      list.innerHTML = "";
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]";
+        empty.textContent = "Không tìm thấy bài học phù hợp với từ khóa tìm kiếm.";
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(lesson => {
+        const isDone = state.doneLessons.includes(lesson.id);
+        const card = document.createElement("article");
+        card.className = `bg-[var(--card)] border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors ${isDone ? "border-[var(--success)]" : "border-[var(--border)]"}`;
+
+        const top = document.createElement("div");
+        top.className = "space-y-2";
+
+        const meta = document.createElement("div");
+        meta.className = "flex items-center justify-between gap-2";
+
+        const chBadge = document.createElement("span");
+        chBadge.className = "text-xs font-semibold text-[var(--muted-foreground)]";
+        chBadge.textContent = CHAPTER_NAMES[lesson.ch];
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = isDone
+          ? "px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--content)] border border-[var(--success)] text-[var(--success)] cursor-pointer"
+          : "px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+        toggleBtn.textContent = isDone ? "✓ Đã ôn" : "Đánh dấu đã ôn";
+        toggleBtn.addEventListener("click", () => {
+          if (isDone) {
+            state.doneLessons = state.doneLessons.filter(id => id !== lesson.id);
+          } else {
+            state.doneLessons = [...state.doneLessons, lesson.id];
+          }
+          saveProgress();
+          renderLessons();
+        });
+
+        meta.append(chBadge, toggleBtn);
+
+        const h3 = document.createElement("h3");
+        h3.className = "text-base font-bold leading-snug";
+        h3.textContent = lesson.title;
+
+        const p = document.createElement("p");
+        p.className = "text-sm text-[var(--muted-foreground)] leading-relaxed";
+        p.textContent = lesson.summary;
+
+        top.append(meta, h3, p);
+
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "flex flex-wrap gap-1.5 pt-1";
+        lesson.tags.forEach(tag => {
+          const span = document.createElement("span");
+          span.className = "px-2 py-0.5 rounded-md text-xs font-mono bg-[var(--content)] border border-[var(--border)] text-[var(--code-foreground)]";
+          span.textContent = tag;
+          tagsWrap.appendChild(span);
+        });
+
+        card.append(top, tagsWrap);
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("theory-search").addEventListener("input", e => {
+      state.theorySearch = e.target.value;
+      renderLessons();
+    });
+
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      state.doneLessons = [];
+      state.masteredCards = [];
+      saveProgress();
+      renderLessons();
+      renderFlashcard();
+    });
+
+    // ===================== TAB 2: FLASHCARDS =====================
+    function getFilteredCardIndices() {
+      return state.flashOrder.filter(idx => state.flashChapter === "all" || String(FLASHCARDS[idx].ch) === String(state.flashChapter));
+    }
+
+    function renderFlashcard() {
+      const box = document.getElementById("flashcard-box");
+      box.classList.remove("card-flipped");
+      const indices = getFilteredCardIndices();
+      if (state.flashPos >= indices.length) state.flashPos = 0;
+      const cardIdx = indices[state.flashPos];
+      const card = FLASHCARDS[cardIdx];
+      const learned = state.masteredCards.includes(cardIdx);
+
+      document.getElementById("flash-counter").textContent = `Thẻ ${state.flashPos + 1} / ${indices.length}`;
+      document.getElementById("flash-badge").textContent = CHAPTER_NAMES[card.ch];
+      document.getElementById("flash-front").textContent = card.q;
+      document.getElementById("flash-back").textContent = card.a;
+      const tag = document.getElementById("flash-mastered-tag");
+      tag.textContent = learned ? "✓ Đã thuộc thẻ này" : "Nhấn để lật thẻ (Space)";
+      tag.className = learned ? "text-xs font-semibold text-[var(--success)]" : "text-xs font-medium text-[var(--muted-foreground)]";
+    }
+
+    const flashBox = document.getElementById("flashcard-box");
+    flashBox.addEventListener("click", () => flashBox.classList.toggle("card-flipped"));
+    flashBox.addEventListener("keydown", e => {
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        flashBox.classList.toggle("card-flipped");
+      }
+    });
+
+    document.getElementById("flash-chapter").addEventListener("change", e => {
+      state.flashChapter = e.target.value;
+      state.flashPos = 0;
+      renderFlashcard();
+    });
+
+    document.getElementById("flash-shuffle").addEventListener("click", () => {
+      for (let i = state.flashOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.flashOrder[i], state.flashOrder[j]] = [state.flashOrder[j], state.flashOrder[i]];
+      }
+      state.flashPos = 0;
+      renderFlashcard();
+    });
+
+    document.getElementById("flash-prev").addEventListener("click", () => {
+      const len = getFilteredCardIndices().length;
+      state.flashPos = (state.flashPos - 1 + len) % len;
+      renderFlashcard();
+    });
+
+    document.getElementById("flash-next").addEventListener("click", () => {
+      const len = getFilteredCardIndices().length;
+      state.flashPos = (state.flashPos + 1) % len;
+      renderFlashcard();
+    });
+
+    document.getElementById("flash-mark-learned").addEventListener("click", () => {
+      const indices = getFilteredCardIndices();
+      const cardIdx = indices[state.flashPos];
+      if (!state.masteredCards.includes(cardIdx)) {
+        state.masteredCards = [...state.masteredCards, cardIdx];
+        saveProgress();
+      }
+      state.flashPos = (state.flashPos + 1) % indices.length;
+      renderFlashcard();
+    });
+
+    document.getElementById("flash-mark-unlearned").addEventListener("click", () => {
+      const indices = getFilteredCardIndices();
+      const cardIdx = indices[state.flashPos];
+      state.masteredCards = state.masteredCards.filter(id => id !== cardIdx);
+      saveProgress();
+      state.flashPos = (state.flashPos + 1) % indices.length;
+      renderFlashcard();
+    });
+
+    // ===================== TAB 3: QUIZ =====================
+    function getQuizList() {
+      return QUIZZES.filter(q => state.quizChapter === "all" || String(q.ch) === String(state.quizChapter));
+    }
+
+    function renderQuiz() {
+      const list = getQuizList();
+      const container = document.getElementById("quiz-container");
+      document.getElementById("quiz-score").textContent = `Điểm: ${state.quizScore} / ${state.quizAnswered}`;
+      document.getElementById("quiz-progress").textContent = state.quizIdx < list.length ? `Câu ${state.quizIdx + 1} / ${list.length}` : `Hoàn thành`;
+
+      container.innerHTML = "";
+      if (state.quizIdx >= list.length) {
+        const pct = Math.round((state.quizScore / list.length) * 100);
+        const box = document.createElement("div");
+        box.className = "text-center py-6 space-y-4";
+        box.innerHTML = `
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kết quả bài kiểm tra</div>
+          <div class="text-3xl font-bold font-mono">${state.quizScore} / ${list.length} (${pct}%)</div>
+          <p class="text-sm text-[var(--muted-foreground)]">${pct >= 80 ? "Rất tốt! Bạn đã nắm vững các khái niệm cốt lõi." : "Hãy ôn lại các thẻ Flashcards ở những phần còn nhầm nhé."}</p>
+        `;
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.textContent = "Làm lại bài này";
+        retry.className = "px-5 py-2.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        retry.addEventListener("click", resetQuiz);
+        box.appendChild(retry);
+        container.appendChild(box);
+        return;
+      }
+
+      const item = list[state.quizIdx];
+      const badge = document.createElement("div");
+      badge.className = "text-xs font-semibold text-[var(--muted-foreground)]";
+      badge.textContent = CHAPTER_NAMES[item.ch];
+
+      const qTitle = document.createElement("h2");
+      qTitle.className = "text-base md:text-lg font-bold leading-snug";
+      qTitle.textContent = item.q;
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "space-y-2.5";
+
+      item.opts.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = state.quizSelected !== null;
+        let cls = "w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors flex items-start gap-3 ";
+        if (state.quizSelected === null) {
+          cls += "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] cursor-pointer";
+        } else if (i === item.ans) {
+          cls += "bg-[var(--content)] border-2 border-[var(--success)] text-[var(--success)] font-semibold";
+        } else if (i === state.quizSelected) {
+          cls += "bg-[var(--content)] border-2 border-[var(--error)] text-[var(--error)]";
+        } else {
+          cls += "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]";
+        }
+        btn.className = cls;
+
+        const letter = document.createElement("span");
+        letter.className = "font-mono font-bold shrink-0";
+        letter.textContent = String.fromCharCode(65 + i) + ".";
+        const txt = document.createElement("span");
+        txt.textContent = optText;
+        btn.append(letter, txt);
+
+        btn.addEventListener("click", () => {
+          state.quizSelected = i;
+          state.quizAnswered += 1;
+          if (i === item.ans) state.quizScore += 1;
+          renderQuiz();
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      container.append(badge, qTitle, optsDiv);
+
+      if (state.quizSelected !== null) {
+        const expBox = document.createElement("div");
+        const isCorrect = state.quizSelected === item.ans;
+        expBox.className = `p-4 rounded-xl bg-[var(--content)] border-l-4 ${isCorrect ? "border-[var(--success)]" : "border-[var(--error)]"} space-y-1`;
+        const status = document.createElement("div");
+        status.className = `text-sm font-bold ${isCorrect ? "text-[var(--success)]" : "text-[var(--error)]"}`;
+        status.textContent = isCorrect ? "Chính xác!" : "Chưa chính xác!";
+        const exp = document.createElement("p");
+        exp.className = "text-sm text-[var(--foreground)] leading-relaxed";
+        exp.textContent = item.exp;
+        expBox.append(status, exp);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "px-5 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        nextBtn.textContent = state.quizIdx + 1 < list.length ? "Câu tiếp theo →" : "Xem tổng kết";
+        nextBtn.addEventListener("click", () => {
+          state.quizIdx += 1;
+          state.quizSelected = null;
+          renderQuiz();
+        });
+
+        container.append(expBox, nextBtn);
+      }
+    }
+
+    function resetQuiz() {
+      state.quizIdx = 0;
+      state.quizScore = 0;
+      state.quizAnswered = 0;
+      state.quizSelected = null;
+      renderQuiz();
+    }
+
+    document.getElementById("quiz-chapter").addEventListener("change", e => {
+      state.quizChapter = e.target.value;
+      resetQuiz();
+    });
+    document.getElementById("quiz-restart").addEventListener("click", resetQuiz);
+
+    // ===================== TAB 4: LABS =====================
+    function switchLab(labName) {
+      state.activeLab = labName;
+      document.querySelectorAll(".lab-btn").forEach(b => {
+        const active = b.dataset.lab === labName;
+        b.className = active
+          ? "lab-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "lab-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      });
+      ["delay", "subnet", "packet", "tcp"].forEach(l => {
+        document.getElementById(`lab-${l}`).classList.toggle("hidden", l !== labName);
+      });
+      if (labName === "tcp") drawTcpChart();
+    }
+
+    document.querySelectorAll(".lab-btn").forEach(b => {
+      b.addEventListener("click", () => switchLab(b.dataset.lab));
+    });
+
+    // Lab 1: Nodal Delay
+    function updateDelayLab() {
+      const L_bytes = Number(document.getElementById("inp-L").value);
+      const R_mbps = Number(document.getElementById("inp-R").value);
+      const d_km = Number(document.getElementById("inp-d").value);
+      const s_e8 = Number(document.getElementById("inp-s").value);
+      const d_proc = Number(document.getElementById("inp-proc").value);
+      const d_queue = Number(document.getElementById("inp-queue").value);
+
+      document.getElementById("val-L").textContent = L_bytes;
+      document.getElementById("val-R").textContent = R_mbps;
+      document.getElementById("val-d").textContent = d_km;
+      document.getElementById("val-s").textContent = s_e8.toFixed(1);
+      document.getElementById("val-proc").textContent = d_proc.toFixed(1);
+      document.getElementById("val-queue").textContent = d_queue.toFixed(1);
+
+      const d_trans = ((L_bytes * 8) / (R_mbps * 1e6)) * 1000;
+      const d_prop = ((d_km * 1000) / (s_e8 * 1e8)) * 1000;
+      const total = d_trans + d_prop + d_proc + d_queue;
+
+      document.getElementById("out-trans").textContent = d_trans.toFixed(3) + " ms";
+      document.getElementById("out-prop").textContent = d_prop.toFixed(3) + " ms";
+      document.getElementById("out-proc").textContent = d_proc.toFixed(3) + " ms";
+      document.getElementById("out-queue").textContent = d_queue.toFixed(3) + " ms";
+      document.getElementById("out-total").textContent = total.toFixed(3) + " ms";
+
+      const bar = document.getElementById("delay-bar");
+      const safeTotal = total > 0 ? total : 1;
+      const segments = [
+        { val: d_trans, color: "var(--chart-1)" },
+        { val: d_prop, color: "var(--chart-2)" },
+        { val: d_proc, color: "var(--chart-3)" },
+        { val: d_queue, color: "var(--chart-4)" }
+      ];
+      bar.innerHTML = "";
+      segments.forEach(seg => {
+        const div = document.createElement("div");
+        div.style.width = `${(seg.val / safeTotal) * 100}%`;
+        div.style.background = seg.color;
+        bar.appendChild(div);
+      });
+    }
+    ["inp-L", "inp-R", "inp-d", "inp-s", "inp-proc", "inp-queue"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateDelayLab);
+    });
+
+    // Lab 2: CIDR Subnetting
+    function intToIp(num) {
+      return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(".");
+    }
+    function intToBin(num) {
+      return [24, 16, 8, 0].map(shift => ((num >>> shift) & 255).toString(2).padStart(8, "0")).join(".");
+    }
+
+    function updateSubnetLab() {
+      const raw = document.getElementById("cidr-input").value.trim();
+      const errEl = document.getElementById("cidr-error");
+      const resEl = document.getElementById("cidr-results");
+      const m = raw.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+      if (!m) {
+        errEl.textContent = "Định dạng hợp lệ dạng: a.b.c.d/x (VD: 192.168.10.45/26)";
+        errEl.classList.remove("hidden");
+        resEl.innerHTML = "";
+        return;
+      }
+      const octets = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+      const prefix = Number(m[5]);
+      if (octets.some(o => o < 0 || o > 255) || prefix < 0 || prefix > 32) {
+        errEl.textContent = "Giá trị octet phải từ 0–255 và prefix từ 0–32.";
+        errEl.classList.remove("hidden");
+        resEl.innerHTML = "";
+        return;
+      }
+      errEl.classList.add("hidden");
+
+      const ipInt = ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
+      const maskInt = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+      const netInt = (ipInt & maskInt) >>> 0;
+      const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+      const totalAddrs = Math.pow(2, 32 - prefix);
+      const usableHosts = prefix >= 31 ? (prefix === 32 ? 1 : 2) : totalAddrs - 2;
+      const firstHost = prefix >= 31 ? intToIp(netInt) : intToIp(netInt + 1);
+      const lastHost = prefix >= 31 ? intToIp(bcastInt) : intToIp(bcastInt - 1);
+
+      const cards = [
+        { label: "Địa chỉ Mạng (Network ID)", val: `${intToIp(netInt)}/${prefix}` },
+        { label: "Địa chỉ Quảng bá (Broadcast)", val: intToIp(bcastInt) },
+        { label: "Subnet Mask", val: intToIp(maskInt) },
+        { label: "Dải Host khả dụng", val: `${firstHost} — ${lastHost}` },
+        { label: "Số lượng Host khả dụng", val: `${usableHosts.toLocaleString()} (tổng ${totalAddrs.toLocaleString()} IP)` },
+        { label: "Subnet Mask (Nhị phân)", val: intToBin(maskInt) }
+      ];
+
+      resEl.innerHTML = "";
+      cards.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "bg-[var(--content)] border border-[var(--border)] rounded-lg p-3";
+        div.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">${c.label}</div><div class="text-sm font-bold font-mono mt-1 break-all">${c.val}</div>`;
+        resEl.appendChild(div);
+      });
+    }
+
+    document.getElementById("cidr-input").addEventListener("input", updateSubnetLab);
+    document.querySelectorAll(".cidr-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("cidr-input").value = btn.dataset.cidr;
+        updateSubnetLab();
+      });
+    });
+
+    // Lab 3: Packet Encapsulation (Lesson 39)
+    const PACKET_LAYERS = [
+      {
+        name: "Tầng 2 — Ethernet Frame (Link Header + Trailer)",
+        pdu: "Frame",
+        color: "var(--chart-1)",
+        fields: [
+          ["Destination MAC (6B)", "Địa chỉ vật lý của nút/gateway tiếp theo trong LAN (VD: 00:1A:2B:3C:4D:5E)"],
+          ["Source MAC (6B)", "Địa chỉ vật lý card mạng gửi frame"],
+          ["Type / EtherType (2B)", "0x0800 cho IPv4, 0x86DD cho IPv6, 0x0806 cho ARP"],
+          ["FCS / CRC (4B)", "Chuỗi kiểm tra lỗi vòng ở cuối frame"]
+        ]
+      },
+      {
+        name: "Tầng 3 — IPv4 Datagram (Network Header)",
+        pdu: "Datagram",
+        color: "var(--chart-2)",
+        fields: [
+          ["Version & IHL", "Phiên bản IP (4) và độ dài header (thường 20 bytes)"],
+          ["TTL (Time-To-Live)", "Giảm 1 qua mỗi router để chống lặp vô hạn"],
+          ["Protocol (1B)", "6 = TCP, 17 = UDP, 1 = ICMP"],
+          ["Source & Destination IP (4B × 2)", "Địa chỉ IP logic của máy nguồn và máy đích cuối"]
+        ]
+      },
+      {
+        name: "Tầng 4 — TCP Segment (Transport Header)",
+        pdu: "Segment",
+        color: "var(--chart-3)",
+        fields: [
+          ["Source & Destination Port (2B × 2)", "Định danh tiến trình ứng dụng (VD: 80/443 cho HTTP/HTTPS)"],
+          ["Sequence & ACK Number (4B × 2)", "Đánh số theo byte và xác nhận truyền tin cậy"],
+          ["Flags (SYN, ACK, FIN, RST)", "Điều khiển thiết lập và đóng kết nối"],
+          ["Receive Window (rwnd)", "Thông báo kích thước bộ đệm còn trống để kiểm soát luồng"]
+        ]
+      },
+      {
+        name: "Tầng 7 — Application Message (Payload)",
+        pdu: "Message",
+        color: "var(--chart-4)",
+        fields: [
+          ["HTTP Request Line", "GET /index.html HTTP/1.1"],
+          ["HTTP Headers", "Host: example.com, User-Agent, Cookie..."],
+          ["Payload / Body", "Dữ liệu thực tế ứng dụng gửi đi (HTML, JSON, form data...)"]
+        ]
+      }
+    ];
+
+    function renderPacketLab() {
+      const list = document.getElementById("packet-layers");
+      const detail = document.getElementById("packet-detail");
+      list.innerHTML = "";
+      PACKET_LAYERS.forEach((layer, idx) => {
+        const active = idx === state.activePacketLayer;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between ${
+          active ? "bg-[var(--content)] border-2 border-[var(--primary)]" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"
+        }`;
+        btn.style.marginLeft = `${idx * 10}px`;
+        btn.style.width = `calc(100% - ${idx * 10}px)`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background:${layer.color}"></span>
+            <span class="text-sm font-semibold">${layer.name}</span>
+          </div>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${layer.pdu}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activePacketLayer = idx;
+          renderPacketLab();
+        });
+        list.appendChild(btn);
+      });
+
+      const cur = PACKET_LAYERS[state.activePacketLayer];
+      detail.innerHTML = `<div class="text-sm font-bold">${cur.name}</div>`;
+      const ul = document.createElement("div");
+      ul.className = "space-y-2";
+      cur.fields.forEach(([k, v]) => {
+        const row = document.createElement("div");
+        row.className = "p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]";
+        row.innerHTML = `<div class="text-xs font-mono font-bold text-[var(--primary)]">${k}</div><div class="text-sm text-[var(--muted-foreground)] mt-0.5">${v}</div>`;
+        ul.appendChild(row);
+      });
+      detail.appendChild(ul);
+    }
+
+    // Lab 4: TCP Congestion Control
+    function updateTcpStats() {
+      const last = state.tcpHistory[state.tcpHistory.length - 1];
+      document.getElementById("tcp-rtt").textContent = last.rtt;
+      document.getElementById("tcp-cwnd").textContent = last.cwnd;
+      document.getElementById("tcp-ssthresh").textContent = last.ssthresh;
+      document.getElementById("tcp-phase").textContent = last.phase;
+      drawTcpChart();
+    }
+
+    function drawTcpChart() {
+      const svg = document.getElementById("tcp-svg");
+      const pts = state.tcpHistory;
+      const W = 700, H = 260, padL = 45, padR = 20, padT = 20, padB = 35;
+      const maxX = Math.max(12, pts[pts.length - 1].rtt);
+      const maxY = Math.max(24, ...pts.map(p => Math.max(p.cwnd, p.ssthresh)));
+      const xScale = rtt => padL + (rtt / maxX) * (W - padL - padR);
+      const yScale = val => H - padB - (val / maxY) * (H - padT - padB);
+
+      const cwndPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xScale(p.rtt).toFixed(1)},${yScale(p.cwnd).toFixed(1)}`).join(" ");
+      const ssPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xScale(p.rtt).toFixed(1)},${yScale(p.ssthresh).toFixed(1)}`).join(" ");
+
+      let grid = "";
+      for (let y = 0; y <= maxY; y += Math.ceil(maxY / 4)) {
+        const py = yScale(y).toFixed(1);
+        grid += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        grid += `<text x="${padL - 8}" y="${Number(py) + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12" font-family="monospace">${y}</text>`;
+      }
+
+      const dots = pts.map(p => `<circle cx="${xScale(p.rtt).toFixed(1)}" cy="${yScale(p.cwnd).toFixed(1)}" r="4" fill="var(--chart-1)" />`).join("");
+
+      svg.innerHTML = `
+        ${grid}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--muted-foreground)" />
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--muted-foreground)" />
+        <path d="${ssPath}" fill="none" stroke="var(--warning)" stroke-width="2" stroke-dasharray="6,4" />
+        <path d="${cwndPath}" fill="none" stroke="var(--chart-1)" stroke-width="2.5" />
+        ${dots}
+        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Thời gian (RTT)</text>
+        <text x="${padL + 10}" y="${padT + 10}" fill="var(--chart-1)" font-size="12" font-weight="bold">— cwnd (MSS)</text>
+        <text x="${padL + 115}" y="${padT + 10}" fill="var(--warning)" font-size="12" font-weight="bold">--- ssthresh</text>
+      `;
+    }
+
+    document.getElementById("tcp-step").addEventListener("click", () => {
+      const last = state.tcpHistory[state.tcpHistory.length - 1];
+      let nextCwnd = last.cwnd;
+      let phase = last.phase;
+      if (last.cwnd < last.ssthresh) {
+        nextCwnd = Math.min(last.ssthresh, last.cwnd * 2);
+        phase = nextCwnd >= last.ssthresh ? "Congestion Avoidance" : "Slow Start";
+      } else {
+        nextCwnd = last.cwnd + 1;
+        phase = "Congestion Avoidance";
+      }
+      state.tcpHistory.push({ rtt: last.rtt + 1, cwnd: nextCwnd, ssthresh: last.ssthresh, phase });
+      updateTcpStats();
+    });
+
+    document.getElementById("tcp-dup").addEventListener("click", () => {
+      const last = state.tcpHistory[state.tcpHistory.length - 1];
+      const nextSsthresh = Math.max(2, Math.floor(last.cwnd / 2));
+      state.tcpHistory.push({ rtt: last.rtt + 1, cwnd: nextSsthresh, ssthresh: nextSsthresh, phase: "Fast Recovery (3 Dup ACKs)" });
+      updateTcpStats();
+    });
+
+    document.getElementById("tcp-timeout").addEventListener("click", () => {
+      const last = state.tcpHistory[state.tcpHistory.length - 1];
+      const nextSsthresh = Math.max(2, Math.floor(last.cwnd / 2));
+      state.tcpHistory.push({ rtt: last.rtt + 1, cwnd: 1, ssthresh: nextSsthresh, phase: "Slow Start (Sau Timeout)" });
+      updateTcpStats();
+    });
+
+    document.getElementById("tcp-reset").addEventListener("click", () => {
+      state.tcpHistory = [{ rtt: 0, cwnd: 1, ssthresh: 16, phase: "Slow Start" }];
+      updateTcpStats();
+    });
+
+    window.addEventListener("themechange", () => {
+      if (state.activeTab === "labs" && state.activeLab === "tcp") drawTcpChart();
+    });
+
+    // ===================== INIT =====================
+    updateHeaderProgress();
+    switchTab("theory");
+    renderChapterFilters();
+    renderLessons();
+    renderFlashcard();
+    renderQuiz();
+    switchLab("delay");
+    updateDelayLab();
+    updateSubnetLab();
+    renderPacketLab();
+    updateTcpStats();
+  </script>
+  <footer class="max-w-6xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-[var(--muted-foreground)] space-y-1">
+    <p>Nội dung bám sát giáo trình <em>Computer Networking: A Top-Down Approach</em> (Kurose &amp; Ross) và 39 bài giảng khóa <strong>Lý thuyết Mạng máy tính</strong> (Tran Vu Ha).</p>
+    <p><a href="https://youtube.com/playlist?list=PLFTMmgcKgJ40Q9jFF2yQunDj24KUcBbBI" target="_blank" rel="noopener noreferrer" class="underline text-[var(--link)]">Mở danh sách phát 39 video trên YouTube</a></p>
+  </footer>
+
+  <script>
+    const THEME_KEY = "cn_review_theme_v1";
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.textContent = isDark ? "Giao diện: Tối" : "Giao diện: Sáng";
+      window.dispatchEvent(new Event("themechange"));
+    }
+    (function initTheme() {
+      let mode = "light";
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") mode = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
+      } catch (_) {}
+      applyTheme(mode);
+      const btn = document.getElementById("theme-toggle");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+          try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
