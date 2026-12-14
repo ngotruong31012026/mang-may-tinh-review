@@ -117,6 +117,10 @@
         <div class="flex items-center gap-2">
           <input id="theory-search" type="search" placeholder="Tìm giao thức, thuật ngữ (VD: TCP, OSPF, NAT, CRC)..."
             class="w-full md:w-72 px-3 py-2 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <button id="toggle-all-lessons-btn" type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer shrink-0">
+            Thu gọn tất cả
+          </button>
           <button id="reset-progress-btn" type="button"
             class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">
             Đặt lại tiến độ
@@ -377,51 +381,559 @@
     };
 
     const LESSONS = [
-      { id: 1, ch: 1, title: "Bài 01: Internet và các giao thức", tags: ["Hosts", "Packet Switch", "Protocol"], summary: "Hai góc nhìn về Internet (hạ tầng phần cứng gồm hosts/links/routers & hạ tầng dịch vụ ứng dụng). Giao thức quy định định dạng, thứ tự thông điệp và hành động xử lý." },
-      { id: 2, ch: 1, title: "Bài 02: Phần rìa mạng (Network Edge)", tags: ["Access Networks", "DSL/FTTH", "Wi-Fi"], summary: "End systems (client/server), các mạng truy cập (DSL, Cable/HFC, FTTH, Ethernet, Wi-Fi, 4G/5G) và môi trường truyền dẫn hữu tuyến/vô tuyến." },
-      { id: 3, ch: 1, title: "Bài 03: Phần lõi mạng (Network Core)", tags: ["Packet Switching", "Circuit Switching", "ISP"], summary: "So sánh chuyển mạch gói (store-and-forward, chia sẻ thống kê) với chuyển mạch kênh (FDM/TDM). Cấu trúc phân cấp các ISP (Tier-1, Regional, Access, IXP)." },
-      { id: 4, ch: 1, title: "Bài 04: Hiệu năng hệ thống mạng", tags: ["Delay", "Loss", "Throughput"], summary: "4 thành phần trễ nút (xử lý, hàng đợi, truyền L/R, lan truyền d/s), hiện tượng mất gói do tràn bộ đệm, thông lượng giới hạn bởi bottleneck link và công thức Little." },
-      { id: 5, ch: 1, title: "Bài 05: An ninh mạng (Cybersecurity)", tags: ["Malware", "DoS/DDoS", "Sniffing", "Spoofing"], summary: "Các hình thức tấn công mạng phổ biến: mã độc, tấn công từ chối dịch vụ (DoS/DDoS), nghe lén gói tin trên đường truyền và giả mạo địa chỉ IP." },
-      { id: 6, ch: 1, title: "Bài 06: Phân tầng giao thức", tags: ["5-Layer Stack", "OSI", "Encapsulation"], summary: "Mô hình Internet 5 tầng (Application, Transport, Network, Link, Physical), so sánh với OSI 7 tầng và nguyên lý đóng gói/giải đóng gói dữ liệu." },
-      { id: 7, ch: 1, title: "Bài 07: Lịch sử mạng máy tính", tags: ["ARPANET", "TCP/IP", "Web"], summary: "Quá trình phát triển từ mạng chuyển mạch gói ARPANET (1960s-1970s), chuẩn hóa TCP/IP đến sự bùng nổ của Web và Internet hiện đại." },
-
-      { id: 8, ch: 2, title: "Bài 08: Nguyên lý ứng dụng mạng", tags: ["Client-Server", "P2P", "Socket"], summary: "Kiến trúc Client–Server vs. P2P; giao tiếp giữa hai tiến trình qua Socket (IP + Port); các yêu cầu về độ tin cậy, thông lượng, độ trễ và bảo mật." },
-      { id: 9, ch: 2, title: "Bài 09: Ứng dụng Web và HTTP", tags: ["HTTP/1.1", "HTTP/2", "HTTP/3", "Cookies"], summary: "HTTP chạy trên TCP (phi trạng thái), Non-persistent vs. Persistent, cấu trúc Request/Response, Cookies, Web Cache/Proxy, và tiến hóa lên HTTP/2, HTTP/3 (QUIC)." },
-      { id: 10, ch: 2, title: "Bài 10: Email (SMTP, IMAP) & DNS", tags: ["SMTP", "IMAP", "DNS"], summary: "Email gồm User Agent, Mail Server, SMTP (push, TCP 25) và IMAP (pull). DNS phân giải tên miền qua hệ thống phân cấp: Root → TLD → Authoritative + Caching." },
-      { id: 11, ch: 2, title: "Bài 11: Ứng dụng ngang hàng (P2P)", tags: ["BitTorrent", "Chunks", "Tit-for-tat"], summary: "Tính tự mở rộng (self-scalability) của P2P; giao thức BitTorrent chia file thành chunks, dùng Tracker và cơ chế khuyến khích hợp tác tit-for-tat." },
-      { id: 12, ch: 2, title: "Bài 12: Video Streaming & CDNs", tags: ["DASH", "CDN", "Enter Deep"], summary: "Streaming thích nghi tốc độ bit động (DASH) qua HTTP; mạng phân phối nội dung CDN đặt server gần người dùng (Enter Deep / Bring Home) và định tuyến qua DNS." },
-      { id: 13, ch: 2, title: "Bài 13: Lập trình Socket", tags: ["UDP Socket", "TCP Socket"], summary: "Cách viết ứng dụng mạng Client–Server dùng UDP socket (gửi/nhận datagram độc lập) và TCP socket (listen/accept tạo kênh dòng byte tin cậy)." },
-
-      { id: 14, ch: 3, title: "Bài 14: Dịch vụ tầng giao vận", tags: ["Process-to-Process", "TCP", "UDP"], summary: "Truyền thông logic giữa các tiến trình trên các host khác nhau; cung cấp dịch vụ không kết nối (UDP) hoặc hướng kết nối, tin cậy (TCP)." },
-      { id: 15, ch: 3, title: "Bài 15: Dồn kênh và phân kênh", tags: ["Multiplexing", "Demultiplexing", "Port"], summary: "UDP phân kênh bằng bộ 2 (Dest IP, Dest Port); TCP phân kênh bằng bộ 4 (Src IP, Src Port, Dest IP, Dest Port) để tách riêng từng kết nối." },
-      { id: 16, ch: 3, title: "Bài 16: Giao thức UDP", tags: ["UDP", "Checksum", "8-byte Header"], summary: "Giao thức tối giản, không bắt tay, độ trễ thấp, header 8 bytes (Source Port, Dest Port, Length, Checksum). Phù hợp DNS, streaming, game thời gian thực." },
-      { id: 17, ch: 3, title: "Bài 17: Nguyên lý truyền tin cậy (rdt)", tags: ["rdt 1.0-3.0", "GBN", "Selective Repeat"], summary: "Xây dựng rdt từ kênh hoàn hảo đến kênh có lỗi bit & mất gói (Checksum, ACK/NAK, Seq#, Timer). Tăng hiệu suất bằng Pipelining: Go-Back-N và Selective Repeat." },
-      { id: 18, ch: 3, title: "Bài 18: Giao thức TCP", tags: ["3-way Handshake", "RTT", "Flow Control"], summary: "Bắt tay 3 bước, đánh số theo byte, ACK tích lũy, ước lượng EstimatedRTT/DevRTT/TimeoutInterval, Fast Retransmit (3 Dup ACKs) và kiểm soát luồng bằng rwnd." },
-      { id: 19, ch: 3, title: "Bài 19: Nguyên lý kiểm soát tắc nghẽn", tags: ["Congestion", "End-to-End", "ECN"], summary: "Nguyên nhân và chi phí của tắc nghẽn mạng (rớt gói, tăng trễ, truyền lại). Phân biệt hướng End-to-End (TCP tự suy đoán) và Network-assisted (ECN)." },
-      { id: 20, ch: 3, title: "Bài 20: TCP kiểm soát tắc nghẽn", tags: ["AIMD", "Slow Start", "cwnd"], summary: "Cơ chế cửa sổ tắc nghẽn cwnd: Slow Start (tăng mũ), Congestion Avoidance (tăng tuyến tính +1 MSS/RTT), giảm nửa khi gặp 3 Dup ACKs và về 1 MSS khi Timeout." },
-
-      { id: 21, ch: 4, title: "Bài 21: Mô hình dịch vụ tầng mạng", tags: ["Forwarding", "Routing", "Best-Effort"], summary: "Phân biệt Forwarding (Data Plane tại router) và Routing (Control Plane toàn mạng). IP cung cấp dịch vụ Best-Effort không đảm bảo băng thông hay mất gói." },
-      { id: 22, ch: 4, title: "Bài 22: Bên trong Router", tags: ["Input Port", "Switching Fabric", "WFQ"], summary: "Cấu tạo 4 phần: Input Port (Longest Prefix Matching), Switching Fabric (Memory/Bus/Crossbar), Output Port (Buffer, FIFO/Priority/WFQ, RED) và Routing Processor." },
-      { id: 23, ch: 4, title: "Bài 23: Giao thức Internet (IP)", tags: ["IPv4", "CIDR", "DHCP", "NAT", "IPv6"], summary: "Định dạng gói IPv4 (TTL, Checksum, phân mảnh), đánh địa chỉ CIDR/Subnet, cấp phát động DHCP, dịch địa chỉ NAT, và IPv6 (128-bit, header 40B cố định, Tunneling)." },
-      { id: 24, ch: 4, title: "Bài 24: Chuyển tiếp tổng quát (SDN)", tags: ["Match-plus-Action", "OpenFlow"], summary: "Chuyển từ định tuyến theo IP đích sang bảng luồng Match-plus-Action của OpenFlow: khớp nhiều trường header (L2/L3/L4) để forward, drop hoặc sửa gói." },
-      { id: 25, ch: 4, title: "Bài 25: Các thiết bị trung gian (Middleboxes)", tags: ["Firewall", "Load Balancer", "DPI"], summary: "Các thiết bị mạng thực hiện chức năng ngoài chuyển tiếp chuẩn như Firewall, Load Balancer, NAT và Deep Packet Inspection." },
-
-      { id: 26, ch: 5, title: "Bài 26: Giới thiệu mặt phẳng điều khiển", tags: ["Per-Router", "SDN Controller"], summary: "Hai mô hình điều khiển: phân tán trên từng router (Per-router control) so với tập trung logic bằng phần mềm (Logically centralized SDN)." },
-      { id: 27, ch: 5, title: "Bài 27: Các thuật toán định tuyến", tags: ["Link-State", "Dijkstra", "Bellman-Ford"], summary: "Link-State (Dijkstra: biết toàn đồ thị) và Distance-Vector (Bellman-Ford: chỉ trao đổi với hàng xóm, xử lý Count-to-Infinity bằng Poisoned Reverse)." },
-      { id: 28, ch: 5, title: "Bài 28: Định tuyến nội vùng (Intra-AS)", tags: ["RIP", "OSPF", "Areas"], summary: "Định tuyến trong một hệ tự trị (AS): RIP (Distance-Vector, tối đa 15 hop) và OSPF (Link-State, phân cấp Area/Backbone, hỗ trợ cân bằng tải và bảo mật)." },
-      { id: 29, ch: 5, title: "Bài 29: Định tuyến liên ISP (BGP)", tags: ["BGP", "AS-PATH", "NEXT-HOP", "Policy"], summary: "Giao thức Path-Vector kết nối các AS qua eBGP và iBGP; chọn tuyến dựa trên thuộc tính AS-PATH, NEXT-HOP và chính sách thương mại của ISP." },
-      { id: 30, ch: 5, title: "Bài 30: Tiếp cận theo hướng phần mềm (SDN)", tags: ["SDN", "OpenFlow", "North/Southbound"], summary: "Kiến trúc SDN Controller 3 lớp tách biệt Control Plane khỏi phần cứng chuyển mạch, giao tiếp thiết bị qua Southbound (OpenFlow) và ứng dụng qua Northbound API." },
-      { id: 31, ch: 5, title: "Bài 31: Quản lý & cấu hình mạng", tags: ["ICMP", "SNMP", "NETCONF", "YANG"], summary: "ICMP (ping, traceroute, báo lỗi TTL/Unreachable); quản trị truyền thống SNMP/MIB và hướng tự động hóa hiện đại bằng mô hình dữ liệu YANG + giao thức NETCONF." },
-
-      { id: 32, ch: 6, title: "Bài 32: Giới thiệu tầng liên kết dữ liệu", tags: ["Frame", "NIC", "Link Services"], summary: "Truyền frame giữa hai nút liền kề qua 1 liên kết; thực thi trên card mạng NIC; cung cấp đóng khung, truy cập liên kết và kiểm soát lỗi." },
-      { id: 33, ch: 6, title: "Bài 33: Phát hiện và sửa lỗi", tags: ["Parity", "Checksum", "CRC"], summary: "Bit chẵn lẻ (1D/2D), Checksum, và mã kiểm tra dư vòng CRC dùng phép chia đa thức nhị phân rất hiệu quả để phát hiện lỗi cụm trên Ethernet/Wi-Fi." },
-      { id: 34, ch: 6, title: "Bài 34: Giao thức đa truy cập", tags: ["TDMA/FDMA", "Aloha", "CSMA/CD"], summary: "Tránh xung đột trên kênh quảng bá: phân chia kênh (TDMA, FDMA, CDMA), truy cập ngẫu nhiên (Slotted ALOHA 37%, CSMA/CD) và lần lượt (Polling, Token)." },
-      { id: 35, ch: 6, title: "Bài 35: Mạng cục bộ LAN", tags: ["MAC", "ARP", "Ethernet", "Switch", "VLAN"], summary: "Địa chỉ MAC 48-bit; ARP ánh xạ IP→MAC trong LAN; Ethernet full-duplex qua Switch tự học (self-learning); phân tách miền quảng bá bằng VLAN (802.1Q)." },
-      { id: 36, ch: 6, title: "Bài 36: Ảo hóa tầng liên kết (MPLS)", tags: ["MPLS", "Label Switching"], summary: "Chuyển tiếp gói tin nhanh trong mạng lõi dựa trên nhãn MPLS cố định (tầng 2.5) thay vì tra cứu địa chỉ IP đầy đủ ở mỗi router." },
-      { id: 37, ch: 6, title: "Bài 37: Mạng trung tâm dữ liệu", tags: ["ToR Switch", "Tier-1/2", "Load Balancer"], summary: "Kiến trúc phân cấp nhiều đường dự phòng (ToR switches, Tier-1/Tier-2 switches, Load Balancers) tối ưu lưu lượng east-west trong Data Center." },
-      { id: 38, ch: 6, title: "Bài 38: Một yêu cầu web diễn ra thế nào?", tags: ["DHCP", "ARP", "DNS", "TCP", "HTTP"], summary: "Hành trình từ đầu đến cuối khi mở web: DHCP lấy IP → ARP lấy MAC gateway → DNS phân giải tên miền (qua OSPF/BGP) → TCP 3-way handshake → HTTP GET." },
-      { id: 39, ch: 6, title: "Bài 39: Giải thích cấu trúc các gói tin", tags: ["Encapsulation", "Headers", "Wireshark"], summary: "Tổng hợp cấu trúc phân lớp của gói tin thực tế: Ethernet Frame bọc IP Datagram, bọc TCP/UDP Segment, bọc Application Message." }
-    ];
+      {
+            "id": 1,
+            "ch": 1,
+            "title": "Bài 01: Internet và các giao thức",
+            "tags": [
+                  "Hosts",
+                  "Packet Switch",
+                  "Protocol"
+            ],
+            "summary": "Hai góc nhìn về Internet (hạ tầng phần cứng & hạ tầng dịch vụ) và khái niệm Giao thức (Protocol).",
+            "explain": "Hãy tưởng tượng Internet giống như hệ thống giao thông: có đường sá, ngã tư (liên kết và router) để xe chạy (gói tin). Các thiết bị như điện thoại, laptop, máy chủ gọi là End Systems (Hosts). Giao thức (Protocol) giống như luật giao thông và phép lịch sự khi nói chuyện: ai nói trước, nói theo mẫu câu nào và làm gì khi nghe xong.",
+            "example": "Ví dụ giao thức giữa người với người: Khi bạn hỏi 'Mấy giờ rồi?' → người kia đáp '10 giờ'. Trên mạng cũng vậy: Trình duyệt gửi bản tin 'GET /index.html' theo chuẩn HTTP → Máy chủ web hiểu đúng cú pháp và trả về mã '200 OK' kèm nội dung trang.",
+            "tip": "Giao thức luôn quy định 3 thứ: Định dạng bản tin (Format), Thứ tự gửi/nhận (Order) và Hành động xử lý (Actions)."
+      },
+      {
+            "id": 2,
+            "ch": 1,
+            "title": "Bài 02: Phần rìa mạng (Network Edge)",
+            "tags": [
+                  "Access Networks",
+                  "DSL/FTTH",
+                  "Wi-Fi"
+            ],
+            "summary": "Thiết bị đầu cuối (client/server), mạng truy cập (DSL, Cable, FTTH, Wi-Fi, 4G/5G) và môi trường truyền dẫn.",
+            "explain": "Phần rìa mạng là nơi các thiết bị của người dùng kết nối vào Internet thông qua 'mạng truy cập' (Access Network) để tới được router đầu tiên của nhà mạng. Dữ liệu đi trên dây dẫn hữu tuyến (cáp đồng xoắn đôi, cáp đồng trục, cáp quang truyền ánh sáng) hoặc sóng vô tuyến (Wi-Fi, 4G/5G).",
+            "example": "Ví dụ ở nhà bạn: Laptop nối Wi-Fi tới cục Router/Modem nhà mạng → qua sợi cáp quang FTTH (truyền tín hiệu ánh sáng ít suy hao, tốc độ đối xứng cao) đi ra trạm nhà mạng. Còn điện thoại ra ngoài đường thì dùng mạng truy cập vô tuyến 4G/5G.",
+            "tip": "Phân biệt: FTTH dùng cáp quang tới tận nhà (nhanh nhất), DSL dùng đường dây điện thoại cũ, Cable/HFC dùng chung đường truyền hình cáp."
+      },
+      {
+            "id": 3,
+            "ch": 1,
+            "title": "Bài 03: Phần lõi mạng (Network Core)",
+            "tags": [
+                  "Packet Switching",
+                  "Circuit Switching",
+                  "ISP"
+            ],
+            "summary": "Chuyển mạch gói (Packet Switching) vs. Chuyển mạch kênh (Circuit Switching) và cấu trúc phân cấp ISP.",
+            "explain": "Chuyển mạch kênh giống như đặt bao trọn một làn đường riêng cho riêng mình đi từ A đến B: rất ổn định nhưng lãng phí nếu lúc không có xe đi qua. Chuyển mạch gói cắt dữ liệu thành nhiều gói nhỏ đi chung đường với mọi người, gặp chỗ tắc thì xếp hàng đợi tại router (store-and-forward) — nhờ chia sẻ chung nên phục vụ được nhiều người hơn nhiều.",
+            "example": "Ví dụ đường truyền 1 Mbps, mỗi người dùng chỉ truyền 100 kbps trong 10% thời gian:\n• Chuyển mạch kênh (TDM/FDM): Chia tối đa cho 10 người (1 Mbps / 100 kbps).\n• Chuyển mạch gói: Có thể phục vụ 35 người dùng đồng thời mà xác suất >10 người cùng phát một lúc là rất nhỏ (< 0.0004).",
+            "tip": "Store-and-forward nghĩa là router phải nhận ĐỦ toàn bộ bit của gói tin rồi mới bắt đầu đẩy gói đó ra cổng tiếp theo."
+      },
+      {
+            "id": 4,
+            "ch": 1,
+            "title": "Bài 04: Hiệu năng hệ thống mạng",
+            "tags": [
+                  "Delay",
+                  "Loss",
+                  "Throughput"
+            ],
+            "summary": "4 thành phần độ trễ nút mạng, hiện tượng mất gói, thông lượng (Bottleneck Link) và công thức Little.",
+            "explain": "Hãy ví đoàn xe đi qua trạm thu phí: (1) Thời gian soát vé = d_proc (xử lý header); (2) Thời gian xếp hàng chờ xe trước = d_queue; (3) Thời gian cả đoàn xe qua barie = d_trans = L/R (tùy chiều dài gói L và độ rộng cổng R); (4) Thời gian xe chạy từ trạm này sang trạm kia = d_prop = d/s (tùy quãng đường d và tốc độ tín hiệu s).",
+            "example": "Tính thử: Gói L = 1.500 bytes (= 12.000 bits), truyền qua đường R = 10 Mbps, xa d = 1.000 km với s = 2×10⁸ m/s:\n• d_trans = 12.000 / 10⁷ = 1,2 ms.\n• d_prop = 10⁶ / (2×10⁸) = 5 ms.\nNếu nối tiếp 2 chặng có R1 = 10 Mbps và R2 = 2 Mbps thì thông lượng tối đa chỉ đạt min(10, 2) = 2 Mbps (nút cổ chai).",
+            "tip": "Đừng nhầm d_trans (tốc độ bơm bit lên dây = L/R) với d_prop (tốc độ bit bay trên dây = d/s). Bơm nước nhanh hay chậm khác với chiều dài ống nước!"
+      },
+      {
+            "id": 5,
+            "ch": 1,
+            "title": "Bài 05: An ninh mạng (Cybersecurity)",
+            "tags": [
+                  "Malware",
+                  "DoS/DDoS",
+                  "Sniffing",
+                  "Spoofing"
+            ],
+            "summary": "Các mối đe dọa phổ biến: mã độc, tấn công từ chối dịch vụ (DoS/DDoS), nghe lén và giả mạo IP.",
+            "explain": "Internet ban đầu được thiết kế cho nhóm các nhà nghiên cứu tin tưởng lẫn nhau nên thiếu lớp bảo vệ mặc định. Kẻ xấu có thể: gửi mã độc chiếm máy (tạo mạng botnet), huy động hàng ngàn máy gửi yêu cầu giả để làm sập server (DDoS), nghe trộm gói tin trên Wi-Fi công cộng (Sniffing), hoặc giả địa chỉ nguồn trên gói tin (IP Spoofing).",
+            "example": "Ví dụ Packet Sniffing: Khi bạn dùng Wi-Fi quán cà phê không mật khẩu và truy cập web HTTP (không có 'S'/TLS), bất kỳ ai dùng phần mềm bắt gói (như Wireshark) trên cùng mạng Wi-Fi đều có thể đọc được mật khẩu bạn gửi đi dưới dạng chữ thuần.",
+            "tip": "Sniffing là tấn công thụ động (nghe lén), còn Spoofing (giả mạo) và DoS (làm ngập tài nguyên) là tấn công chủ động."
+      },
+      {
+            "id": 6,
+            "ch": 1,
+            "title": "Bài 06: Phân tầng giao thức",
+            "tags": [
+                  "5-Layer Stack",
+                  "OSI",
+                  "Encapsulation"
+            ],
+            "summary": "Mô hình Internet 5 tầng, so sánh với OSI 7 tầng và nguyên lý đóng gói (Encapsulation).",
+            "explain": "Chia hệ thống mạng phức tạp thành 5 tầng độc lập giống như dây chuyền gửi bưu phẩm: Tầng Ứng dụng viết thư (Message) → Tầng Giao vận ghi tên người nhận/gửi cụ thể trong nhà (Port → Segment) → Tầng Mạng ghi địa chỉ tỉnh/thành phố (IP → Datagram) → Tầng Liên kết bọc phong bì vận chuyển từng chặng xe (MAC → Frame) → Tầng Vật lý đưa ra xe chạy.",
+            "example": "Khi đi qua một Switch (tầng 2), Switch chỉ bóc tới vỏ Frame (xem MAC) mà không đụng tới IP hay dữ liệu bên trong. Khi qua Router (tầng 3), Router bóc vỏ Frame để đọc IP Datagram, chọn hướng đi rồi bọc lại vỏ Frame mới gửi tiếp.",
+            "tip": "Mô hình Internet có 5 tầng (không có Session và Presentation như mô hình OSI 7 tầng; hai chức năng này do ứng dụng tự lo nếu cần)."
+      },
+      {
+            "id": 7,
+            "ch": 1,
+            "title": "Bài 07: Lịch sử mạng máy tính",
+            "tags": [
+                  "ARPANET",
+                  "TCP/IP",
+                  "Web"
+            ],
+            "summary": "Sự phát triển từ mạng ARPANET, chuẩn hóa TCP/IP đến Web và Internet hiện đại.",
+            "explain": "Internet không ra đời trong một ngày mà bắt nguồn từ nhu cầu nối các máy tính nghiên cứu ở Mỹ (ARPANET năm 1969) dùng kỹ thuật chuyển mạch gói thay cho điện thoại truyền thống. Sau đó bộ giao thức TCP/IP ra đời giúp nhiều mạng khác nhau nói chung một ngôn ngữ, và sự xuất hiện của World Wide Web (HTTP + HTML) đầu thập niên 1990 biến Internet thành mạng toàn cầu.",
+            "example": "Cột mốc dễ nhớ: 1969 (4 nút đầu tiên của ARPANET) → 1983 (chính thức chuyển sang TCP/IP) → đầu 1990s (Tim Berners-Lee phát minh Web/HTTP) → 2000s–nay (bùng nổ băng rộng, smartphone, cloud và IoT).",
+            "tip": "Nguyên tắc thiết kế cốt lõi giúp Internet phát triển bùng nổ là 'lõi mạng đơn giản, thông minh nằm ở phần rìa (end systems)'."
+      },
+      {
+            "id": 8,
+            "ch": 2,
+            "title": "Bài 08: Nguyên lý ứng dụng mạng",
+            "tags": [
+                  "Client-Server",
+                  "P2P",
+                  "Socket"
+            ],
+            "summary": "Kiến trúc Client–Server vs. P2P, giao tiếp qua Socket và các yêu cầu dịch vụ giao vận.",
+            "explain": "Ứng dụng mạng là các chương trình chạy trên các máy tính khác nhau (ví dụ Chrome trên máy bạn nói chuyện với Nginx trên máy chủ). Để nói chuyện đúng địa chỉ, mỗi tiến trình cần mở một 'cửa sổ giao tiếp' gọi là Socket, định danh bởi: Địa chỉ IP (tìm đúng máy) + Số cổng Port (tìm đúng ứng dụng trên máy đó).",
+            "example": "Ví dụ trên cùng 1 máy chủ chạy cả Web (Port 80) và Mail (Port 25): Khi gói tin đến IP 203.0.113.10 kèm Port 80, hệ điều hành biết chắc phải đưa cho chương trình Web Server chứ không phải Mail Server.",
+            "tip": "Client–Server dễ quản lý nhưng Server dễ quá tải khi đông người; P2P tận dụng băng thông upload của chính người tải nên tự mở rộng (self-scaling)."
+      },
+      {
+            "id": 9,
+            "ch": 2,
+            "title": "Bài 09: Ứng dụng Web và HTTP",
+            "tags": [
+                  "HTTP/1.1",
+                  "HTTP/2",
+                  "HTTP/3",
+                  "Cookies"
+            ],
+            "summary": "HTTP (stateless), Non-persistent vs. Persistent, Cookies, Web Cache và tiến hóa lên HTTP/2, HTTP/3.",
+            "explain": "HTTP giống như một nhân viên bán hàng 'não cá vàng' (stateless): hễ khách hỏi xong là quên luôn. Để nhớ được giỏ hàng của bạn, server đưa cho trình duyệt một thẻ nhớ nhỏ gọi là Cookie để lần sau trình duyệt tự trình thẻ đó ra. Ngoài ra, Web Proxy (Cache) giống như cửa hàng đại lý đặt gần nhà bạn để khỏi phải chạy ra kho tổng lấy hàng.",
+            "example": "Một bản tin HTTP Request thực tế:\nGET /bai-1.html HTTP/1.1\nHost: example.com\nCookie: session_id=xyz123\n\nNếu trang có 1 HTML + 10 ảnh:\n• Non-persistent HTTP mở tới 11 kết nối TCP riêng (tốn 22 RTT).\n• Persistent HTTP (mặc định HTTP/1.1+) tái sử dụng chung 1 kết nối TCP.",
+            "tip": "HTTP/2 cho phép gửi nhiều đối tượng song song trên 1 kết nối TCP; HTTP/3 chuyển sang chạy trên QUIC (UDP) để tránh mất 1 gói làm tắc toàn bộ các luồng khác."
+      },
+      {
+            "id": 10,
+            "ch": 2,
+            "title": "Bài 10: Email (SMTP, IMAP) & DNS",
+            "tags": [
+                  "SMTP",
+                  "IMAP",
+                  "DNS"
+            ],
+            "summary": "Kiến trúc gửi/nhận Email (SMTP đẩy, IMAP kéo) và hệ thống phân giải tên miền phân cấp DNS.",
+            "explain": "Gửi Email giống như gửi thư bưu điện: bạn bỏ thư vào bưu cục nhà mình, bưu cục đẩy sang bưu cục người nhận (SMTP — giao thức đẩy), rồi người nhận tự ra hòm thư mở xem hoặc đồng bộ về điện thoại (IMAP — giao thức kéo). Còn DNS giống như danh bạ điện thoại khổng lồ phân cấp: hỏi tổng đài gốc (Root) → hỏi cấp đuôi (.vn/.com - TLD) → hỏi máy chủ tên miền chính thức (Authoritative).",
+            "example": "Khi bạn gõ 'sv.dut.udn.vn':\n1. Máy bạn hỏi Local DNS (nhà mạng).\n2. Nếu chưa cache, Local DNS hỏi Root → Root chỉ sang máy chủ '.vn' (TLD).\n3. Máy chủ '.vn' chỉ sang máy chủ DNS của 'udn.vn' / 'dut.udn.vn' (Authoritative).\n4. Trả về IP thật (ví dụ 113.x.x.x) và lưu cache theo thời gian TTL.",
+            "tip": "SMTP luôn đẩy thư bằng TCP port 25. Đừng nhầm với giao thức nhận thư (IMAP/POP3) vì client không dùng SMTP để tải thư về đọc."
+      },
+      {
+            "id": 11,
+            "ch": 2,
+            "title": "Bài 11: Ứng dụng ngang hàng (P2P)",
+            "tags": [
+                  "BitTorrent",
+                  "Chunks",
+                  "Tit-for-tat"
+            ],
+            "summary": "Thời gian phân phối file Client–Server vs. P2P và cơ chế chia mảnh/trao đổi BitTorrent.",
+            "explain": "Trong Client–Server, một mình máy chủ phải gồng gánh upload cho N người nên càng đông người tải càng chậm. Trong P2P (như BitTorrent), file được cắt thành hàng trăm mảnh (chunks): người A mới tải được mảnh 1, người B có mảnh 2 → A và B trao đổi ngay cho nhau mà không cần chờ máy chủ gốc!",
+            "example": "Giả sử file 1 GB, server upload 10 Mbps, mỗi peer upload 2 Mbps, có 100 người tải:\n• Client–Server: Server phải gửi 100 bản = 100 GB → mất ít nhất ~80.000 giây.\n• P2P: Tổng băng thông upload cả mạng tăng lên theo số người tham gia, thời gian tải giảm đi hàng chục lần. Ai 'keo kiệt' không upload sẽ bị cơ chế tit-for-tat bóp băng thông.",
+            "tip": "BitTorrent dùng chiến lược Rarest First (ưu tiên xin mảnh hiếm nhất trước) và Tit-for-tat (ưu tiên gửi cho top 4 người gửi nhanh nhất cho mình)."
+      },
+      {
+            "id": 12,
+            "ch": 2,
+            "title": "Bài 12: Video Streaming & CDNs",
+            "tags": [
+                  "DASH",
+                  "CDN",
+                  "Enter Deep"
+            ],
+            "summary": "Streaming thích nghi tốc độ bit (DASH) và mạng phân phối nội dung CDN (Enter Deep / Bring Home).",
+            "explain": "Khi bạn xem YouTube hoặc Netflix, video không phải là 1 file khổng lồ tải một lèo mà được cắt thành từng khúc 2–5 giây với nhiều độ nét (360p, 720p, 1080p). Nhờ kỹ thuật DASH, lúc Wi-Fi yếu máy tự hạ xuống 480p để không bị xoay vòng, lúc mạng khỏe tự tăng lên 1080p. Và để video tải cực nhanh, các hãng thuê CDN đặt máy chủ bản sao ngay tại Việt Nam thay vì kéo tận từ Mỹ.",
+            "example": "Khi bạn bấm xem phim trên Netflix ở Đà Nẵng: Trình duyệt hỏi DNS tên miền phim → DNS của CDN định tuyến bạn tới cụm máy chủ đặt ngay tại nhà mạng Viettel/VNPT/FPT ở Việt Nam (chiến lược Enter Deep) thay vì nối sang máy chủ gốc ở Hoa Kỳ.",
+            "tip": "CDN quyết định gửi người dùng tới cụm server nào thông qua quá trình phân giải DNS (DNS redirection)."
+      },
+      {
+            "id": 13,
+            "ch": 2,
+            "title": "Bài 13: Lập trình Socket",
+            "tags": [
+                  "UDP Socket",
+                  "TCP Socket"
+            ],
+            "summary": "Cách xây dựng ứng dụng Client–Server qua UDP Socket (SOCK_DGRAM) và TCP Socket (SOCK_STREAM).",
+            "explain": "Hãy hình dung UDP Socket giống như gửi bưu thiếp: bạn chỉ cần ghi địa chỉ người nhận lên bưu thiếp rồi ném vào hòm thư, không cần gọi điện hỏi trước xem họ có ở nhà không. Còn TCP Socket giống như gọi điện thoại: Server phải trực sẵn tổng đài (welcome socket `listen`), nhấc máy (`accept`) tạo một đường dây riêng (connection socket) rồi hai bên mới nói chuyện tuần tự.",
+            "example": "Luồng code TCP Server (Python):\n1. `serverSocket.bind(('', 12000))` & `listen(1)` → chờ khách.\n2. `connSocket, addr = serverSocket.accept()` → tạo socket riêng phục vụ khách đó.\n3. `data = connSocket.recv(1024)` → đọc dòng byte và `connSocket.send(...)` trả lời.",
+            "tip": "Trong TCP Server, luôn có 2 loại socket: 1 Welcome Socket dùng để đón kết nối mới, và nhiều Connection Socket riêng cho từng client đang kết nối."
+      },
+      {
+            "id": 14,
+            "ch": 3,
+            "title": "Bài 14: Dịch vụ tầng giao vận",
+            "tags": [
+                  "Process-to-Process",
+                  "TCP",
+                  "UDP"
+            ],
+            "summary": "Truyền thông logic giữa các tiến trình (process-to-process) và hai lựa chọn UDP vs. TCP.",
+            "explain": "Tầng Mạng (IP) chỉ đưa thư tới đúng 'ngôi nhà' (Host), còn Tầng Giao vận đưa thư tới đúng 'người nhận' (Tiến trình/Ứng dụng) trong ngôi nhà đó. Giống như anh Hai lo việc đưa thư đến từng phòng trong nhà: nếu cần giao nhanh không rườm rà thì dùng UDP, nếu cần đảm bảo đủ trang không rách không sót thì dùng TCP.",
+            "example": "Trên máy bạn đang mở cùng lúc Zoom (gọi video — ưu tiên nhanh, chấp nhận mất vài khung hình → dùng UDP) và tải file từ Google Drive (không được sai 1 byte nào → dùng TCP).",
+            "tip": "Tầng Mạng cung cấp dịch vụ giữa các Host (host-to-host); Tầng Giao vận cung cấp dịch vụ giữa các Tiến trình (process-to-process)."
+      },
+      {
+            "id": 15,
+            "ch": 3,
+            "title": "Bài 15: Dồn kênh và phân kênh",
+            "tags": [
+                  "Multiplexing",
+                  "Demultiplexing",
+                  "Port"
+            ],
+            "summary": "Cơ chế gom dữ liệu tại bên gửi (Multiplexing) và chia đúng socket tại bên nhận (Demultiplexing).",
+            "explain": "Bên gửi có nhiều ứng dụng cùng gửi dữ liệu ra 1 dây mạng nên phải gắn số cổng (Port) vào header (Multiplexing). Khi dữ liệu tới máy nhận, hệ điều hành nhìn vào số cổng để chia về đúng ứng dụng (Demultiplexing). Với UDP chỉ cần nhìn cổng đích; với TCP cần nhìn cả 4 thông số vì 2 người khác nhau cùng vào cổng 80 phải đi vào 2 socket riêng biệt.",
+            "example": "Hai máy A (IP 1.1.1.1, port 5000) và B (IP 2.2.2.2, port 5000) cùng truy cập Web Server (IP 9.9.9.9, port 80):\n• Nếu là UDP: Cả hai rơi vào chung 1 socket cổng 80.\n• Nếu là TCP: Server tách làm 2 socket khác nhau vì cặp (Src IP, Src Port, Dest IP, Dest Port) khác nhau.",
+            "tip": "Nhớ thuộc lòng: UDP demux = bộ 2 (Dest IP, Dest Port); TCP demux = bộ 4 (Src IP, Src Port, Dest IP, Dest Port)."
+      },
+      {
+            "id": 16,
+            "ch": 3,
+            "title": "Bài 16: Giao thức UDP",
+            "tags": [
+                  "UDP",
+                  "Checksum",
+                  "8-byte Header"
+            ],
+            "summary": "Đặc điểm tối giản của UDP (không bắt tay, header 8 bytes) và cách tính Checksum phát hiện lỗi bit.",
+            "explain": "UDP là giao thức 'gửi và quên': không mất thời gian bắt tay 3 bước, không giữ trạng thái kết nối, không kiểm soát tắc nghẽn nên phát đi cực nhanh. Tuy nhiên nó vẫn có trường Checksum nhỏ để phát hiện nếu gói tin bị lật bit trên đường truyền (nếu lỗi thì vứt bỏ gói hoặc báo cho ứng dụng).",
+            "example": "Tính UDP Checksum (cộng 16-bit phần bù 1):\nGiả sử có hai số 16-bit: 0110011001100000 + 0101010101010101 = 1011101110110101 (nếu có bit nhớ tràn bên trái thì cộng vòng xuống bit cuối), sau đó đảo tất cả bit 0↔1 để ra Checksum.",
+            "tip": "Header UDP chỉ đúng 8 bytes (4 trường × 2 bytes: Source Port, Dest Port, Length, Checksum), gọn hơn nhiều so với tối thiểu 20 bytes của TCP."
+      },
+      {
+            "id": 17,
+            "ch": 3,
+            "title": "Bài 17: Nguyên lý truyền tin cậy (rdt)",
+            "tags": [
+                  "rdt 1.0-3.0",
+                  "GBN",
+                  "Selective Repeat"
+            ],
+            "summary": "Tiến hóa các giao thức rdt (1.0 → 3.0) và truyền đường ống Pipelining (Go-Back-N & Selective Repeat).",
+            "explain": "Để truyền tin cậy qua đường truyền hay rớt gói và lỗi bit, ta cần 4 vũ khí: (1) Checksum phát hiện lỗi; (2) ACK báo đã nhận đúng; (3) Sequence Number (0/1) để phân biệt gói mới với gói gửi lại; (4) Bộ đếm thời gian (Timer) để tự gửi lại nếu gói mất hút. Để không phải đứng chờ từng gói một (Stop-and-Wait quá chậm), ta dùng Pipelining bắn nhiều gói liên tiếp.",
+            "example": "Giả sử cửa sổ N = 4, gửi gói 0, 1, 2, 3 nhưng gói 1 bị mất:\n• Go-Back-N (GBN): Bên nhận vứt luôn gói 2, 3 (vì đòi đúng thứ tự), chỉ gửi ACK 0. Hết giờ, bên gửi phải gửi lại cả 1, 2, 3.\n• Selective Repeat (SR): Bên nhận giữ tạm gói 2, 3 và gửi ACK 2, ACK 3; bên gửi chỉ gửi lại đúng gói 1.",
+            "tip": "GBN dùng ACK tích lũy (cumulative ACK), bên nhận đơn giản nhưng tốn băng thông gửi lại; SR tiết kiệm băng thông nhưng bên nhận phải có buffer đệm."
+      },
+      {
+            "id": 18,
+            "ch": 3,
+            "title": "Bài 18: Giao thức TCP",
+            "tags": [
+                  "3-way Handshake",
+                  "RTT",
+                  "Flow Control"
+            ],
+            "summary": "Bắt tay 3 bước, đánh số theo byte, ước lượng RTT/Timeout, Fast Retransmit và Flow Control (rwnd).",
+            "explain": "TCP xem dữ liệu là một dòng byte liên tục và đánh số thứ tự theo từng byte. Trước khi gửi dữ liệu, hai bên bắt tay 3 bước để đồng bộ số thứ tự ban đầu. Khi truyền, bên nhận luôn báo lại chỗ trống còn lại trong bộ đệm qua trường `rwnd` (Flow Control) để bên gửi không bơm quá nhanh làm tràn bộ nhớ bên nhận.",
+            "example": "Ví dụ đánh số byte TCP:\n• Host A gửi gói 1 dài 100 bytes có `Seq = 42` (tức các byte từ 42 đến 141).\n• Host B nhận đủ → trả về `ACK = 142` (nghĩa là: 'Tôi đã nhận đến 141, hãy gửi tiếp từ byte 142').\n• Nếu gói `Seq = 142` mất nhưng gói `Seq = 242` đến nơi, B gửi lại `ACK = 142` (Duplicate ACK). Đủ 3 Dup ACKs → A kích hoạt Fast Retransmit gửi lại ngay `Seq = 142`.",
+            "tip": "Công thức TimeoutInterval = EstimatedRTT + 4 × DevRTT. Nhờ cộng thêm 4 lần độ lệch DevRTT mà TCP ít bị timeout oan khi mạng dao động nhẹ."
+      },
+      {
+            "id": 19,
+            "ch": 3,
+            "title": "Bài 19: Nguyên lý kiểm soát tắc nghẽn",
+            "tags": [
+                  "Congestion",
+                  "End-to-End",
+                  "ECN"
+            ],
+            "summary": "Nguyên nhân/hậu quả tắc nghẽn mạng và hai hướng tiếp cận End-to-End vs. Network-Assisted.",
+            "explain": "Tắc nghẽn khác với tràn bộ đệm máy nhận: đường cao tốc bị kẹt ở ngã tư giữa đường (router lõi) chứ không phải ở cổng nhà người nhận. Khi kẹt, gói tin xếp hàng dài (tăng độ trễ), tràn bộ đệm bị rớt gói, rồi bên gửi lại truyền lại khiến đường càng kẹt hơn (sụp đổ thông lượng).",
+            "example": "So sánh hai cách phát hiện kẹt xe:\n• End-to-End (TCP truyền thống): Không cần cảnh sát giao thông báo; thấy xe đi mãi không tới (Timeout) hoặc đi vòng về chậm → tự suy đoán đường đang kẹt và giảm tốc.\n• Network-Assisted (ECN): Router giữa đường bật cờ báo kẹt (ECN bit) vào gói tin để đầu cuối biết sớm mà giảm tốc trước khi mất gói.",
+            "tip": "Flow Control (rwnd) bảo vệ máy nhận; Congestion Control (cwnd) bảo vệ mạng lõi ở giữa."
+      },
+      {
+            "id": 20,
+            "ch": 3,
+            "title": "Bài 20: TCP kiểm soát tắc nghẽn",
+            "tags": [
+                  "AIMD",
+                  "Slow Start",
+                  "cwnd"
+            ],
+            "summary": "Cơ chế cửa sổ tắc nghẽn cwnd: Slow Start, Congestion Avoidance, Fast Recovery và phản ứng khi mất gói.",
+            "explain": "TCP điều chỉnh tốc độ bằng biến `cwnd`. Mới đầu chưa biết đường rộng hay hẹp, TCP dò bằng Slow Start: tăng gấp đôi sau mỗi RTT (1 → 2 → 4 → 8...). Khi chạm ngưỡng `ssthresh`, nó chuyển sang Congestion Avoidance tăng từ từ (+1 MSS mỗi RTT) để dò giới hạn an toàn cho tới khi gặp mất gói thì giảm tốc.",
+            "example": "Kịch bản với `ssthresh = 8 MSS`:\n• RTT 0→3 (Slow Start): `cwnd` tăng 1 → 2 → 4 → 8.\n• RTT 4→7 (Congestion Avoidance): tăng tuyến tính 9 → 10 → 11 → 12.\n• Nếu gặp **3 Dup ACKs** tại `cwnd = 12`: `ssthresh = 6`, `cwnd` hạ một nửa xuống ~6 (Fast Recovery).\n• Nếu gặp **Timeout** tại `cwnd = 12`: `ssthresh = 6`, `cwnd` tụt thẳng về **1 MSS** và chạy lại Slow Start.",
+            "tip": "Timeout nghiêm trọng hơn 3 Duplicate ACKs: Timeout đưa cwnd về 1 MSS, còn 3 Dup ACKs chỉ giảm cwnd đi một nửa."
+      },
+      {
+            "id": 21,
+            "ch": 4,
+            "title": "Bài 21: Mô hình dịch vụ tầng mạng",
+            "tags": [
+                  "Forwarding",
+                  "Routing",
+                  "Best-Effort"
+            ],
+            "summary": "Phân biệt Forwarding (Data Plane) vs. Routing (Control Plane) và mô hình Best-Effort của IP.",
+            "explain": "Hãy ví Router như một trạm giao lộ lớn: Chuyển tiếp (**Forwarding**) là việc cảnh sát nhìn biển chỉ đường có sẵn để vẫy xe vào đúng làn rẽ ngay lập tức (Data Plane). Còn Định tuyến (**Routing**) là công việc của sở giao thông ngồi tính toán bản đồ toàn thành phố để vẽ ra các biển chỉ đường đó (Control Plane).",
+            "example": "Tầng mạng IP chỉ cam kết **Best-Effort** ('cố gắng hết sức'): giống như gửi bưu điện thường — bưu điện cố đưa thư tới nơi nhưng không hứa hẹn chắc chắn giờ đến, không hứa không mất thư và 2 lá thư gửi trước sau có thể tới đảo thứ tự.",
+            "tip": "Forwarding diễn ra cục bộ tại 1 router (nano-giây, phần cứng); Routing diễn ra toàn mạng (mili-giây/giây, phần mềm)."
+      },
+      {
+            "id": 22,
+            "ch": 4,
+            "title": "Bài 22: Bên trong Router",
+            "tags": [
+                  "Input Port",
+                  "Switching Fabric",
+                  "WFQ"
+            ],
+            "summary": "4 khối trong Router, quy tắc Longest Prefix Matching, Switching Fabric và lập lịch hàng đợi.",
+            "explain": "Bên trong Router có 4 phần: Cổng vào (nhận gói và tra bảng tìm cổng ra), Kết cấu chuyển mạch (Switching Fabric chuyển gói từ cổng vào sang cổng ra cực nhanh), Cổng ra (xếp hàng và phát gói ra dây), và Bộ xử lý định tuyến. Khi tra bảng IP, nếu một địa chỉ khớp nhiều dòng, Router luôn chọn dòng chi tiết nhất (**Longest Prefix Matching**).",
+            "example": "Ví dụ Longest Prefix Matching:\nBảng chuyển tiếp có:\n• `11001000 00010111 00010...` (/21) → Cổng 0\n• `11001000 00010111 00010110...` (/24) → Cổng 1\nGói tin có IP bắt đầu bằng `11001000 00010111 00010110 10100001` khớp cả hai dòng, nhưng Router chọn **Cổng 1** vì /24 dài hơn /21.",
+            "tip": "Khi tốc độ gói đến cổng ra vượt quá tốc độ dây, hàng đợi Output Port đầy gây mất gói. Dùng WFQ để chia công bằng băng thông hoặc RED để drop sớm báo hiệu tắc nghẽn."
+      },
+      {
+            "id": 23,
+            "ch": 4,
+            "title": "Bài 23: Giao thức Internet (IP)",
+            "tags": [
+                  "IPv4",
+                  "CIDR",
+                  "DHCP",
+                  "NAT",
+                  "IPv6"
+            ],
+            "summary": "Cấu trúc IPv4, chia mạng con CIDR, cấp IP động DHCP, dịch địa chỉ NAT và giao thức IPv6.",
+            "explain": "Địa chỉ IPv4 32-bit chỉ đủ khoảng 4,3 tỷ địa chỉ nên nhanh chóng cạn kiệt. Ta dùng **CIDR** để chia nhỏ mạng vừa đủ dùng, dùng **DHCP** để tự động phát IP cho máy mới vào mạng, và dùng **NAT** để cả một nhà/công ty dùng chung 1 IP công cộng ra ngoài. Giải pháp lâu dài là **IPv6** với không gian 128-bit khổng lồ và header tối giản.",
+            "example": "Ví dụ NAT tại router nhà bạn:\n• Laptop (`192.168.1.5:3345`) và Điện thoại (`192.168.1.8:3345`) cùng truy cập Web.\n• Router NAT đổi thành 1 IP công cộng `138.76.29.7` kèm 2 cổng khác nhau (`5001` và `5002`) ghi vào bảng NAT. Khi gói trả lời về cổng `5001`, router tra bảng trả đúng về Laptop.",
+            "tip": "4 bước DHCP (DORA): Discover → Offer → Request → ACK. Còn IPv6 bỏ Header Checksum và bỏ phân mảnh tại router để chuyển tiếp nhanh hơn."
+      },
+      {
+            "id": 24,
+            "ch": 4,
+            "title": "Bài 24: Chuyển tiếp tổng quát (SDN)",
+            "tags": [
+                  "Match-plus-Action",
+                  "OpenFlow"
+            ],
+            "summary": "Bảng luồng Match-plus-Action trong OpenFlow thay cho chuyển tiếp thuần theo IP đích.",
+            "explain": "Router truyền thống chỉ nhìn mỗi địa chỉ IP đích để quyết định đẩy ra cổng nào. Mô hình chuyển tiếp tổng quát (OpenFlow/SDN) cho phép thiết bị nhìn cùng lúc nhiều trường (IP nguồn, IP đích, Port TCP/UDP, MAC...) để khớp luật (Match) và thực hiện nhiều kiểu hành động (Action) như chuyển tiếp, chặn, hoặc sửa header.",
+            "example": "Một dòng trong Flow Table của OpenFlow:\n• **Match:** `Src IP = 10.1.*.*`, `Dest Port = 22 (SSH)`\n• **Action:** `Drop` (Chặn toàn bộ SSH từ mạng 10.1) hoặc `Forward to Port 3`.\nChỉ bằng một bảng luật thống nhất, thiết bị có thể đóng vai trò cả Router, Switch lẫn Firewall.",
+            "tip": "Mô hình Match-plus-Action thống nhất cách hoạt động của Switch (khớp MAC), Router (khớp IP) và Firewall (khớp IP + Port)."
+      },
+      {
+            "id": 25,
+            "ch": 4,
+            "title": "Bài 25: Các thiết bị trung gian (Middleboxes)",
+            "tags": [
+                  "Firewall",
+                  "Load Balancer",
+                  "DPI"
+            ],
+            "summary": "Các thiết bị mạng nằm giữa đường truyền thực hiện chức năng ngoài định tuyến chuẩn.",
+            "explain": "Theo kiến trúc thuần túy ban đầu, router lõi chỉ việc chuyển tiếp gói tin theo IP. Thực tế trên mạng có rất nhiều thiết bị trung gian (**Middleboxes**) can thiệp sâu hơn: chặn gói tin độc hại (Firewall), chia đều truy cập vào cụm nhiều máy chủ web (Load Balancer), hay kiểm tra nội dung bên trong gói tin (DPI).",
+            "example": "Ví dụ Load Balancer: Khi hàng triệu người truy cập `shopee.vn`, tất cả đi qua một Load Balancer ở cửa ngõ; thiết bị này đọc yêu cầu và chia đều sang 100 máy chủ backend ở phía sau để không máy nào bị quá tải.",
+            "tip": "Middlebox phá vỡ nguyên tắc 'tầng mạng chỉ xử lý đến lớp IP' truyền thống, nhưng lại cực kỳ cần thiết cho bảo mật và hiệu năng thực tế."
+      },
+      {
+            "id": 26,
+            "ch": 5,
+            "title": "Bài 26: Giới thiệu mặt phẳng điều khiển",
+            "tags": [
+                  "Per-Router",
+                  "SDN Controller"
+            ],
+            "summary": "Hai cách xây dựng Control Plane: phân tán trên từng router vs. tập trung logic bằng SDN.",
+            "explain": "Mặt phẳng điều khiển là 'bộ não' tính ra bảng đường đi cho các router. Có 2 cách tổ chức bộ não này: (1) Mỗi router tự chạy thuật toán và trao đổi tin nhắn với nhau để tự tính bảng của mình (Per-router control); (2) Tập trung toàn bộ trí tuệ vào một phần mềm điều khiển trung tâm (SDN Controller) rồi phát bảng cho từng thiết bị cấp dưới.",
+            "example": "Giống như điều phối đội xe giao hàng: Per-router là từng tài xế tự gọi bộ đàm hỏi đường nhau để đi; còn SDN là có tổng đài trung tâm nhìn thấy toàn bộ bản đồ tắc đường trên màn hình lớn rồi gửi lộ trình xuống từng xe.",
+            "tip": "Cả hai cách đều tạo ra bảng chuyển tiếp (Forwarding Table / Flow Table) để Data Plane làm việc."
+      },
+      {
+            "id": 27,
+            "ch": 5,
+            "title": "Bài 27: Các thuật toán định tuyến",
+            "tags": [
+                  "Link-State",
+                  "Dijkstra",
+                  "Bellman-Ford"
+            ],
+            "summary": "Thuật toán Link-State (Dijkstra) vs. Distance-Vector (Bellman-Ford) và lỗi Count-to-Infinity.",
+            "explain": "Trong **Link-State (Dijkstra)**, mọi router quảng bá chi phí đường nối của mình cho toàn mạng biết → ai cũng có đủ bản đồ toàn cục để tự tìm đường ngắn nhất. Trong **Distance-Vector (Bellman-Ford)**, các router không biết toàn bản đồ mà chỉ hỏi các hàng xóm trực tiếp: 'Từ chỗ anh đi tới X tốn bao nhiêu?'.",
+            "example": "Ví dụ Distance-Vector (3 nút X–Y–Z): Z cách Y = 1, Y cách X = 4, X nối thẳng Z = 50.\n• Ban đầu X biết trực tiếp tới Z tốn 50. Y báo cho X: 'Từ Y tới Z chỉ tốn 1'.\n• X tính lại theo Bellman-Ford: qua Y tốn `c(X,Y) + D_Y(Z) = 4 + 1 = 5` (< 50) → X chọn đi qua Y.\n• Nhưng nếu dây Y–Z bất ngờ tăng chi phí lên 60, X và Y có thể tưởng nhầm đường qua nhau rẻ hơn rồi cộng dồn mãi (Count-to-Infinity).",
+            "tip": "Poisoned Reverse khắc phục Count-to-Infinity giữa 2 nút liền kề bằng cách: nếu Z đi tới X qua Y, Z sẽ báo dối Y rằng 'từ Z tới X tốn vô cực' để Y không vòng ngược qua Z."
+      },
+      {
+            "id": 28,
+            "ch": 5,
+            "title": "Bài 28: Định tuyến nội vùng (Intra-AS)",
+            "tags": [
+                  "RIP",
+                  "OSPF",
+                  "Areas"
+            ],
+            "summary": "Định tuyến bên trong một hệ tự trị (AS): giao thức RIP và OSPF (Areas, Backbone).",
+            "explain": "Internet quá lớn nên được chia thành hàng chục nghìn vùng tự quản gọi là **AS (Autonomous System)** (ví dụ mạng của Viettel là một AS, mạng trường đại học là một AS). Bên trong một AS, mục tiêu chính là tìm đường nhanh/chi phí thấp nhất bằng các giao thức như RIP (cũ, đếm số hop) hoặc OSPF (hiện đại, chạy Dijkstra).",
+            "example": "Trong một công ty/ISP lớn dùng **OSPF**: Mạng được chia nhỏ thành các Area (vùng) nối về một Backbone Area (Area 0) ở trung tâm. Nhờ phân cấp vậy, thay đổi ở Area 1 không bắt buộc các router trong Area 2 phải chạy lại Dijkstra từ đầu.",
+            "tip": "OSPF chạy trên thuật toán Link-State (Dijkstra), hỗ trợ cân bằng tải đa đường chi phí bằng nhau và xác thực bản tin định tuyến."
+      },
+      {
+            "id": 29,
+            "ch": 5,
+            "title": "Bài 29: Định tuyến liên ISP (BGP)",
+            "tags": [
+                  "BGP",
+                  "AS-PATH",
+                  "NEXT-HOP",
+                  "Policy"
+            ],
+            "summary": "Giao thức Path-Vector BGP kết nối các AS qua eBGP/iBGP dựa trên thuộc tính và chính sách.",
+            "explain": "Nếu định tuyến bên trong một AS chỉ quan tâm đường nào ngắn nhất, thì định tuyến giữa các nhà mạng khác nhau (**BGP**) quan tâm nhiều hơn tới **chính sách thương mại và tiền bạc** (ví dụ: không cho nhà mạng đối thủ đi nhờ đường cáp của mình miễn phí). BGP quảng bá đường đi theo danh sách các AS đi qua (`AS-PATH`) nên tránh được vòng lặp.",
+            "example": "Ví dụ Hot-Potato Routing trong BGP: Mạng AS1 có 2 cổng nối sang ngoài dẫn tới đích X, một cổng gần router R1 (chi phí nội bộ = 50) và một cổng gần router khác (chi phí nội bộ = 200). Router R1 sẽ đẩy gói tin ra khỏi AS1 nhanh nhất qua cổng chi phí 50 ('đẩy củ khoai nóng sang mạng khác càng sớm càng tốt').",
+            "tip": "eBGP trao đổi thông tin tuyến GIỮA các AS khác nhau; iBGP lan truyền thông tin tuyến đó BÊN TRONG nội bộ một AS."
+      },
+      {
+            "id": 30,
+            "ch": 5,
+            "title": "Bài 30: Tiếp cận theo hướng phần mềm (SDN)",
+            "tags": [
+                  "SDN",
+                  "OpenFlow",
+                  "North/Southbound"
+            ],
+            "summary": "Kiến trúc SDN Controller 3 lớp tách biệt Control Plane và Data Plane qua giao diện OpenFlow.",
+            "explain": "Trước đây router là hộp đen đóng kín: phần cứng và phần mềm định tuyến gắn chặt vào nhau theo từng hãng. SDN tách riêng phần mềm điều khiển ra chạy tập trung trên máy chủ (**SDN Controller**). Quản trị viên có thể lập trình hành vi mạng dễ dàng như viết ứng dụng phần mềm mà không cần cấu hình thủ công từng router.",
+            "example": "3 lớp của SDN Controller:\n• Dưới cùng (Southbound API): Giao thức **OpenFlow** gửi bảng Flow Table xuống switch/router.\n• Ở giữa: Duy trì bản đồ trạng thái toàn mạng (Network-wide State).\n• Trên cùng (Northbound API): Cho phép lập trình viên viết app Định tuyến, Cân bằng tải hoặc Tường lửa.",
+            "tip": "SDN giúp mạng linh hoạt, tự động hóa cao và quản lý tập trung toàn cục thay vì đăng nhập từng thiết bị gõ lệnh."
+      },
+      {
+            "id": 31,
+            "ch": 5,
+            "title": "Bài 31: Quản lý & cấu hình mạng",
+            "tags": [
+                  "ICMP",
+                  "SNMP",
+                  "NETCONF",
+                  "YANG"
+            ],
+            "summary": "Giao thức báo lỗi ICMP (ping, traceroute), SNMP/MIB và quản trị hiện đại với NETCONF/YANG.",
+            "explain": "**ICMP** là giao thức giúp router báo tin khi có sự cố (như 'đích không tới được' hoặc 'hết TTL'). Để quản lý và cài đặt hàng trăm thiết bị mạng, trước đây dùng **SNMP** (chủ yếu để giám sát thông số), còn hiện nay chuyển sang **NETCONF + YANG** để mô hình hóa cấu hình chuẩn hóa và tự động đẩy xuống thiết bị an toàn.",
+            "example": "Cách lệnh `traceroute google.com` hoạt động nhờ ICMP:\n1. Máy gửi gói thăm dò với `TTL = 1` → Router 1 giảm TTL về 0, hủy gói và trả về `ICMP Time Exceeded` (lộ diện IP Router 1).\n2. Máy tăng `TTL = 2, 3...` lặp lại cho tới khi chạm tới đích, qua đó vẽ được toàn bộ các chặng đường đi.",
+            "tip": "Phân biệt: YANG là ngôn ngữ mô tả dữ liệu cấu hình (XML/JSON), còn NETCONF là giao thức (chạy trên SSH) mang cấu hình đó xuống thiết bị."
+      },
+      {
+            "id": 32,
+            "ch": 6,
+            "title": "Bài 32: Giới thiệu tầng liên kết dữ liệu",
+            "tags": [
+                  "Frame",
+                  "NIC",
+                  "Link Services"
+            ],
+            "summary": "Truyền Frame qua từng liên kết đơn lẻ trên card mạng (NIC) và các dịch vụ tầng Liên kết.",
+            "explain": "Nếu Tầng Mạng lo lộ trình cả chuyến bay xuyên quốc gia, thì Tầng Liên kết lo từng chặng di chuyển cụ thể (từ nhà ra sân bay bằng taxi, rồi lên máy bay, rồi từ sân bay về khách sạn). Mỗi chặng dùng một công nghệ liên kết khác nhau (Ethernet, Wi-Fi, PPP), và phần lớn xử lý nằm ngay trên chip của card mạng (**NIC**).",
+            "example": "Một gói tin đi từ Laptop (Wi-Fi) → Router nhà → Cáp quang nhà mạng → Máy chủ (Ethernet): Qua mỗi chặng, gói IP bên trong giữ nguyên, nhưng lớp vỏ Frame tầng 2 bên ngoài được thay mới hoàn toàn cho phù hợp từng loại đường truyền.",
+            "tip": "Tầng Liên kết thường không làm truyền tin cậy trên cáp đồng/cáp quang (vì rất ít lỗi bit), nhưng CÓ làm truyền lại trên Wi-Fi (vì sóng vô tuyến hay nhiễu)."
+      },
+      {
+            "id": 33,
+            "ch": 6,
+            "title": "Bài 33: Phát hiện và sửa lỗi",
+            "tags": [
+                  "Parity",
+                  "Checksum",
+                  "CRC"
+            ],
+            "summary": "Bit chẵn lẻ (Parity 1D/2D), Checksum và mã kiểm tra dư vòng CRC (chia đa thức nhị phân).",
+            "explain": "Trong quá trình truyền tín hiệu điện hoặc sóng vô tuyến, nhiễu có thể làm bit `0` biến thành `1`. Để bên nhận phát hiện lỗi, bên gửi tính thêm một chuỗi bit kiểm tra gắn vào cuối dữ liệu. **Parity** đơn giản chỉ đếm số bit 1 chẵn/lẻ; **CRC** mạnh hơn nhiều nhờ phép chia modulo-2 giúp bắt được cả chùm nhiều bit lỗi liên tiếp.",
+            "example": "Ví dụ Parity chẵn 1D: Dữ liệu `1011001` có bốn bit 1 (chẵn) → bit parity = `0` → gửi `10110010`. Nếu 1 bit bị lật trên đường truyền thành `10100010` (ba bit 1 — lẻ), bên nhận phát hiện lỗi ngay.\nVới **CRC**, dữ liệu $D$ nhân $2^r$ chia XOR cho đa thức sinh $G$ (ví dụ `1001`), lấy số dư $R$ gắn vào đuôi; bên nhận chia lại mà dư khác 0 là có lỗi.",
+            "tip": "Parity 2 chiều (hàng & cột) không chỉ phát hiện mà còn SỬA được lỗi 1 bit nhờ xác định đúng tọa độ hàng và cột bị sai."
+      },
+      {
+            "id": 34,
+            "ch": 6,
+            "title": "Bài 34: Giao thức đa truy cập",
+            "tags": [
+                  "TDMA/FDMA",
+                  "Aloha",
+                  "CSMA/CD"
+            ],
+            "summary": "Giải quyết bài toán chia sẻ kênh quảng bá: Phân chia kênh, Truy cập ngẫu nhiên và Lần lượt.",
+            "explain": "Khi nhiều máy cùng nối chung một dây hoặc dùng chung không khí (Wi-Fi), nếu 2 máy cùng phát một lúc sẽ bị nhiễu đè lên nhau (Collision). Có 3 cách xử lý giống như trong lớp học: (1) Chia giờ/chia tần số cố định (TDMA/FDMA); (2) Ai muốn nói thì nghe xem có ai đang nói không rồi mới nói, nếu lỡ đụng nhau thì im chờ ngẫu nhiên rồi nói lại (CSMA/CD); (3) Cô giáo gọi lần lượt hoặc chuyền micro (Polling/Token).",
+            "example": "Cơ chế **CSMA/CD** (Ethernet cổ điển):\n1. Nghe đường dây thấy rảnh → bắt đầu phát.\n2. Vừa phát vừa nghe: phát hiện va chạm → dừng ngay và gửi tín hiệu Jam.\n3. Sau lần đụng thứ $m$, chọn ngẫu nhiên $K \\in \\{0, 1, ..., 2^m - 1\\}$ rồi chờ $K \\times 512$ bit-time trước khi thử lại (Binary Exponential Backoff).",
+            "tip": "Hiệu suất tối đa: Pure ALOHA ≈ 18% (1/2e), Slotted ALOHA ≈ 37% (1/e). Ethernet hiện đại dùng Switch full-duplex nên không còn xung đột nữa."
+      },
+      {
+            "id": 35,
+            "ch": 6,
+            "title": "Bài 35: Mạng cục bộ LAN",
+            "tags": [
+                  "MAC",
+                  "ARP",
+                  "Ethernet",
+                  "Switch",
+                  "VLAN"
+            ],
+            "summary": "Địa chỉ MAC 48-bit, giao thức ARP, Ethernet, Switch tự học (self-learning) và chia VLAN.",
+            "explain": "Địa chỉ IP giống như địa chỉ bưu điện (thay đổi khi bạn chuyển sang mạng khác), còn địa chỉ **MAC** giống như số CCCD gắn cứng trên card mạng không đổi. Để gửi frame trong mạng LAN, máy cần biết MAC đích nên phải hỏi qua giao thức **ARP**. Các máy trong LAN nối vào **Switch**, và Switch thông minh tự nhớ cổng nào nối với MAC nào để chuyển thẳng không cần hét to ra mọi cổng.",
+            "example": "Hành trình ARP & Switch Self-Learning:\n1. Máy A (`192.168.1.10`) muốn gửi cho B (`192.168.1.20`) nhưng chưa biết MAC của B.\n2. A phát **ARP Request** broadcast (`FF:FF:FF:FF:FF:FF`): 'Ai có IP .20 cho tôi xin MAC?'.\n3. Switch nhận frame từ cổng 1 → tự học `(MAC_A → Cổng 1)` rồi flood ra mọi cổng khác.\n4. B nhận được và trả **ARP Reply** unicast → Switch học `(MAC_B → Cổng 2)`. Từ đó A gửi cho B đi thẳng Cổng 1 → Cổng 2.",
+            "tip": "Switch phân tách Collision Domain trên mỗi cổng, nhưng vẫn chung Broadcast Domain — muốn tách Broadcast Domain trên cùng Switch vật lý thì chia VLAN (IEEE 802.1Q)."
+      },
+      {
+            "id": 36,
+            "ch": 6,
+            "title": "Bài 36: Ảo hóa tầng liên kết (MPLS)",
+            "tags": [
+                  "MPLS",
+                  "Label Switching"
+            ],
+            "summary": "Chuyển tiếp tốc độ cao trong mạng lõi dựa trên nhãn cố định MPLS (tầng 2.5).",
+            "explain": "Trong mạng lõi nhà mạng (ISP) tốc độ cực cao, việc mỗi router đều phải làm Longest Prefix Matching trên bảng IP hàng trăm nghìn dòng rất tốn công. **MPLS** chèn thêm một nhãn số nhỏ (Label) vào giữa header tầng 2 và tầng 3 để các router lõi chỉ cần nhìn nhanh con số nhãn cố định rồi đẩy đi cực nhanh và dễ điều hướng lưu lượng (Traffic Engineering).",
+            "example": "Gói tin vào router biên của nhà mạng được dán nhãn `Label = 17` → Router lõi R2 thấy `17` đổi thành `24` đẩy ra cổng 1 → Router lõi R3 thấy `24` đẩy về đích. Toàn bộ quá trình không cần tra cứu địa chỉ IP ở các router lõi.",
+            "tip": "MPLS thường được gọi là giao thức 'tầng 2.5' vì header của nó nằm kẹp giữa Ethernet Frame (tầng 2) và IP Datagram (tầng 3)."
+      },
+      {
+            "id": 37,
+            "ch": 6,
+            "title": "Bài 37: Mạng trung tâm dữ liệu",
+            "tags": [
+                  "ToR Switch",
+                  "Tier-1/2",
+                  "Load Balancer"
+            ],
+            "summary": "Kiến trúc mạng phân tầng trong Data Center tối ưu băng thông ngang và dự phòng lỗi.",
+            "explain": "Một trung tâm dữ liệu (như của Google, Facebook) chứa hàng chục nghìn máy chủ xếp trong các tủ rack. Lưu lượng lớn nhất không phải đi ra ngoài Internet mà là các máy chủ bên trong trao đổi dữ liệu với nhau (lưu lượng east-west). Vì thế mạng Data Center thiết kế nhiều tầng switch nối chằng chịt dự phòng để vừa chịu tải cực lớn vừa không sập khi đứt 1 dây.",
+            "example": "Cấu trúc điển hình: Mỗi tủ rack chứa 20–40 máy chủ nối lên **Top-of-Rack (ToR) Switch** → nối lên cụm **Tier-2 Switches** → nối lên **Tier-1 Switches** → qua **Border Routers** ra Internet (có **Load Balancer** phân tải ở cổng vào).",
+            "tip": "Mạng Data Center hiện đại tránh thiết kế hình cây đơn giản (dễ nghẽn cổ chai ở gốc) mà dùng kiến trúc đa đường (Clos / Spine-Leaf) nối chéo giữa các tầng."
+      },
+      {
+            "id": 38,
+            "ch": 6,
+            "title": "Bài 38: Một yêu cầu web diễn ra thế nào?",
+            "tags": [
+                  "DHCP",
+                  "ARP",
+                  "DNS",
+                  "TCP",
+                  "HTTP"
+            ],
+            "summary": "Tổng hợp toàn bộ các giao thức phối hợp khi cắm máy mới vào mạng và mở một trang web.",
+            "explain": "Đây là bài 'xâu chuỗi toàn bộ khóa học': từ lúc bạn mới bật laptop kết nối Wi-Fi (chưa có gì trong tay) cho tới lúc trang web hiện ra trên màn hình, hàng loạt giao thức từ tầng 2 đến tầng 7 phải phối hợp nhịp nhàng từng bước một.",
+            "example": "Trình tự 4 chặng khi mở `www.google.com`:\n1. **DHCP** (UDP→IP→Ethernet broadcast): Xin IP máy mình, IP Gateway và IP DNS Server.\n2. **ARP** (Ethernet broadcast): Hỏi địa chỉ MAC của Gateway Router để gửi gói ra khỏi LAN.\n3. **DNS** (UDP): Gửi truy vấn qua Router (nhờ **OSPF/BGP** dẫn đường) tới DNS Server lấy IP của Google.\n4. **TCP 3-way handshake + HTTP GET**: Bắt tay với máy chủ Google rồi tải HTML trang web về hiển thị.",
+            "tip": "Hiểu thông suốt 4 bước của bài này nghĩa là bạn đã nắm trọn mối liên hệ giữa tầng Ứng dụng, Giao vận, Mạng và Liên kết."
+      },
+      {
+            "id": 39,
+            "ch": 6,
+            "title": "Bài 39: Giải thích cấu trúc các gói tin",
+            "tags": [
+                  "Encapsulation",
+                  "Headers",
+                  "Wireshark"
+            ],
+            "summary": "Đọc hiểu cấu trúc thực tế của một gói tin qua 4 lớp bọc lồng nhau (như trên Wireshark).",
+            "explain": "Khi dùng phần mềm Wireshark bắt một gói tin đi trên dây mạng, bạn sẽ thấy cấu trúc 'búp bê Nga' lồng nhau từ ngoài vào trong: vỏ ngoài cùng là tầng 2 (Ethernet), bóc ra thấy tầng 3 (IP), bóc tiếp thấy tầng 4 (TCP/UDP), và lõi trong cùng mới là dữ liệu ứng dụng (HTTP/DNS).",
+            "example": "Một gói tin truy cập web thực tế gồm 4 lớp (xem chi tiết tại Tab 4 → Lab 3):\n• **Ethernet Frame (14B + 4B FCS):** `Dest MAC`, `Src MAC`, `Type = 0x0800 (IPv4)`\n• **IPv4 Datagram (20B):** `Src IP`, `Dest IP`, `TTL = 64`, `Protocol = 6 (TCP)`\n• **TCP Segment (20B):** `Src Port = 54321`, `Dest Port = 80`, `Seq`, `ACK`, Flags `[SYN]`\n• **HTTP Payload:** `GET / HTTP/1.1\\r\\nHost: ...`",
+            "tip": "Luôn nhìn trường 'Next Protocol' của tầng ngoài để biết bên trong bọc gì: Ethernet `0x0800` → IPv4; IPv4 `Protocol = 6` → TCP (`17` → UDP); TCP `Port = 80` → HTTP."
+      }
+];
 
     // ===================== DATA: 30 FLASHCARDS =====================
     const FLASHCARDS = [
@@ -508,6 +1020,7 @@
       theoryChapter: "all",
       theorySearch: "",
       doneLessons: [],
+      collapsedLessons: [],
       flashChapter: "all",
       flashOrder: FLASHCARDS.map((_, i) => i),
       flashPos: 0,
@@ -584,15 +1097,29 @@
       });
     }
 
+    function updateToggleAllBtn() {
+      const btn = document.getElementById("toggle-all-lessons-btn");
+      if (!btn) return;
+      const allCollapsed = state.collapsedLessons.length === LESSONS.length;
+      btn.textContent = allCollapsed ? "Mở rộng tất cả" : "Thu gọn tất cả";
+    }
+
     function renderLessons() {
       const list = document.getElementById("theory-list");
       const q = state.theorySearch.trim().toLowerCase();
       const filtered = LESSONS.filter(l => {
         const matchCh = state.theoryChapter === "all" || String(l.ch) === String(state.theoryChapter);
-        const matchQ = !q || l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q));
+        const matchQ = !q ||
+          l.title.toLowerCase().includes(q) ||
+          l.summary.toLowerCase().includes(q) ||
+          l.explain.toLowerCase().includes(q) ||
+          l.example.toLowerCase().includes(q) ||
+          l.tip.toLowerCase().includes(q) ||
+          l.tags.some(t => t.toLowerCase().includes(q));
         return matchCh && matchQ;
       });
 
+      updateToggleAllBtn();
       list.innerHTML = "";
       if (filtered.length === 0) {
         const empty = document.createElement("div");
@@ -604,18 +1131,35 @@
 
       filtered.forEach(lesson => {
         const isDone = state.doneLessons.includes(lesson.id);
+        const isCollapsed = state.collapsedLessons.includes(lesson.id);
         const card = document.createElement("article");
-        card.className = `bg-[var(--card)] border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors ${isDone ? "border-[var(--success)]" : "border-[var(--border)]"}`;
+        card.className = `bg-[var(--card)] border rounded-xl p-5 flex flex-col justify-between gap-3 transition-colors ${isDone ? "border-[var(--success)]" : "border-[var(--border)]"}`;
 
         const top = document.createElement("div");
-        top.className = "space-y-2";
+        top.className = "space-y-2.5";
 
         const meta = document.createElement("div");
-        meta.className = "flex items-center justify-between gap-2";
+        meta.className = "flex items-center justify-between gap-2 flex-wrap";
 
         const chBadge = document.createElement("span");
         chBadge.className = "text-xs font-semibold text-[var(--muted-foreground)]";
         chBadge.textContent = CHAPTER_NAMES[lesson.ch];
+
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "flex items-center gap-2";
+
+        const expandBtn = document.createElement("button");
+        expandBtn.type = "button";
+        expandBtn.className = "px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer";
+        expandBtn.textContent = isCollapsed ? "Xem giải thích & ví dụ ▾" : "Thu gọn ▴";
+        expandBtn.addEventListener("click", () => {
+          if (isCollapsed) {
+            state.collapsedLessons = state.collapsedLessons.filter(id => id !== lesson.id);
+          } else {
+            state.collapsedLessons = [...state.collapsedLessons, lesson.id];
+          }
+          renderLessons();
+        });
 
         const toggleBtn = document.createElement("button");
         toggleBtn.type = "button";
@@ -633,10 +1177,11 @@
           renderLessons();
         });
 
-        meta.append(chBadge, toggleBtn);
+        actionsWrap.append(expandBtn, toggleBtn);
+        meta.append(chBadge, actionsWrap);
 
         const h3 = document.createElement("h3");
-        h3.className = "text-base font-bold leading-snug";
+        h3.className = "text-base md:text-lg font-bold leading-snug";
         h3.textContent = lesson.title;
 
         const p = document.createElement("p");
@@ -644,6 +1189,43 @@
         p.textContent = lesson.summary;
 
         top.append(meta, h3, p);
+
+        if (!isCollapsed) {
+          const detailBox = document.createElement("div");
+          detailBox.className = "space-y-2.5 pt-1";
+
+          const expDiv = document.createElement("div");
+          expDiv.className = "bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-1";
+          const expTitle = document.createElement("div");
+          expTitle.className = "text-xs font-bold text-[var(--primary)]";
+          expTitle.textContent = "Giải thích dễ hiểu";
+          const expBody = document.createElement("p");
+          expBody.className = "text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-line";
+          expBody.textContent = lesson.explain;
+          expDiv.append(expTitle, expBody);
+
+          const exDiv = document.createElement("div");
+          exDiv.className = "bg-[var(--content)] border-l-4 border-[var(--chart-2)] rounded-r-lg p-3.5 space-y-1";
+          const exTitle = document.createElement("div");
+          exTitle.className = "text-xs font-bold text-[var(--chart-2)]";
+          exTitle.textContent = "Ví dụ minh họa";
+          const exBody = document.createElement("p");
+          exBody.className = "text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-line";
+          exBody.textContent = lesson.example;
+          exDiv.append(exTitle, exBody);
+
+          const tipDiv = document.createElement("div");
+          tipDiv.className = "bg-[var(--content)] border-l-4 border-[var(--warning)] rounded-r-lg px-3.5 py-2.5 text-xs md:text-sm text-[var(--foreground)] leading-relaxed";
+          const tipLabel = document.createElement("strong");
+          tipLabel.className = "text-[var(--warning)]";
+          tipLabel.textContent = "Điểm chốt cần nhớ: ";
+          const tipTxt = document.createElement("span");
+          tipTxt.textContent = lesson.tip;
+          tipDiv.append(tipLabel, tipTxt);
+
+          detailBox.append(expDiv, exDiv, tipDiv);
+          top.appendChild(detailBox);
+        }
 
         const tagsWrap = document.createElement("div");
         tagsWrap.className = "flex flex-wrap gap-1.5 pt-1";
@@ -658,6 +1240,15 @@
         list.appendChild(card);
       });
     }
+
+    document.getElementById("toggle-all-lessons-btn").addEventListener("click", () => {
+      if (state.collapsedLessons.length === LESSONS.length) {
+        state.collapsedLessons = [];
+      } else {
+        state.collapsedLessons = LESSONS.map(l => l.id);
+      }
+      renderLessons();
+    });
 
     document.getElementById("theory-search").addEventListener("input", e => {
       state.theorySearch = e.target.value;
